@@ -7,7 +7,7 @@
     <title>PreviewLog — 촬영본을 편집 가능한 로그로</title>
     <meta
       name="description"
-      content="촬영본을 편집용 프리뷰 자료로 빠르게. Mac 로컬에서 프록시 영상을 분석해 대표 컷, 한국어 음성 전사, 타임코드, 품질 경고를 정리하는 데스크톱 앱 PreviewLog입니다."
+      content="촬영 원본·프록시 영상을 로컬에서 분석해 대표 컷, 화자별 한국어 대사, 타임코드, 품질 경고를 정리하고 Word·PDF 프리뷰 문서와 Premiere·Resolve 타임라인(XML)으로 내보내는 데스크톱 앱 PreviewLog입니다."
     />
     <link rel="canonical" href="https://previewlog.bldnex.com/" />
     <link
@@ -26,7 +26,7 @@
     />
     <meta
       property="og:description"
-      content="프록시 영상을 로컬에서 분석해 대표 컷, 한국어 전사, 타임코드와 품질 경고를 정리하는 데스크톱 앱."
+      content="촬영 원본·프록시 영상을 로컬에서 분석해 대표 컷, 화자별 한국어 대사, 타임코드와 품질 경고를 정리하고 Word·PDF 문서와 편집 타임라인(XML)으로 내보내는 데스크톱 앱."
     />
     <meta
       property="og:image"
@@ -41,7 +41,7 @@
     />
     <meta
       name="twitter:description"
-      content="프록시 영상을 로컬에서 분석해 대표 컷, 한국어 전사, 타임코드와 품질 경고를 정리하는 데스크톱 앱."
+      content="촬영 원본·프록시 영상을 로컬에서 분석해 대표 컷, 화자별 한국어 대사, 타임코드와 품질 경고를 정리하고 Word·PDF 문서와 편집 타임라인(XML)으로 내보내는 데스크톱 앱."
     />
     <meta
       name="twitter:image"
@@ -91,8 +91,7 @@
           </p>
           <h1>촬영본 10시간,<br /><em>처음부터 다 보지 마세요.</em></h1>
           <p class="lede">
-            대표 컷과 한국어 화면 설명·대사를 자동으로 정리합니다.<br />대사로
-            필요한 구간을 찾고, 검토한 내용을 프리뷰 자료로 공유하세요.
+            원본만 넣으면 편집용 프록시 생성부터 온디바이스 AI 화자 분리, 대표 컷·화면 설명 정리까지 자동으로 마칩니다.<br />화자와 대사로 필요한 구간을 찾고, Word·PDF 문서나 편집 타임라인(XML)으로 바로 넘기세요.
           </p>
           <div class="actions">
             <a class="button" href="#download">출시 알림 받기 ↗</a
@@ -111,24 +110,25 @@
             </div>
           </div>
           <figure id="capture-dialogue" class="capture-panel" data-capture="dialogue" hidden>
-            <img src="./assets/screenshots/dialogue-review.png" width="1404" height="1006" loading="lazy" alt="PreviewLog 대사 검토 화면. 대표 컷 옆에 화면 설명과 타임코드별 대사가 정리되고, 오른쪽에 영상과 품질 경고가 표시됩니다." />
-            <figcaption><span>화면 설명, 대사, 품질 경고를 한곳에서 검토하세요.</span></figcaption>
+            <img src="./assets/screenshots/dialogue-review.png" width="1404" height="1006" loading="lazy" alt="PreviewLog 대사 검토 화면. 대표 컷 옆에 화면 설명과 화자별·타임코드별 대사가 정리되고, 오른쪽에 영상과 품질 경고가 표시됩니다." />
+            <figcaption><span>온디바이스 화자 분리로 발화자를 구분하고, 화면 설명·대사·품질 경고를 한곳에서 검토하세요.</span></figcaption>
           </figure>
           <figure id="capture-cuts" class="capture-panel" data-capture="cuts">
             <img src="./assets/screenshots/cut-summary.png" width="1404" height="1009" fetchpriority="high" alt="PreviewLog 컷 요약 화면. 촬영 파일별 대표 컷과 타임코드가 나열되고, 흐림 경고와 묶인 컷 수를 함께 확인할 수 있습니다." />
-            <figcaption><span>촬영 파일별 대표 컷으로 전체 흐름을 파악하세요.</span></figcaption>
+            <figcaption><span>카메라 프록시를 자동 연결하거나 편집용 프록시를 생성해 촬영 파일별 대표 컷 흐름을 빠르게 파악하세요.</span></figcaption>
           </figure>
         </div>
       </section>
       <section class="outputs shell section" id="outputs">
         <div class="section-heading">
           <div>
-            <p class="eyebrow">01 / SHARE THE REVIEW</p>
-            <h2>받는 사람은<br /><em>PreviewLog가 없어도 됩니다.</em></h2>
+            <p class="eyebrow">01 / SHARE & EXPORT</p>
+            <h2>프리뷰 문서부터 가편집 타임라인까지,<br /><em>필요한 형식으로 바로 넘기세요.</em></h2>
           </div>
           <p>
-            검토한 컷과 대사를 HTML 한 파일로 전달하세요. 감독·PD·클라이언트는
-            브라우저에서 읽기 전용으로 확인할 수 있습니다.
+            PreviewLog가 없는 감독·PD·클라이언트에게는 브라우저와 문서 도구에서
+            바로 여는 검토본·선택본(HTML·PDF·Word)을 전달하고, 편집 프로그램에는
+            가편집 타임라인(XML)으로 즉시 넘기세요.
           </p>
         </div>
         <div class="output-layout">
@@ -136,38 +136,46 @@
           <div class="workspace-toolbar">
             <span class="example-tag">실제 출력물 캡처</span>
             <div class="view-switch" role="group" aria-label="출력물 선택">
-              <button type="button" data-output="share" aria-controls="output-share" aria-pressed="true">읽기 전용 공유본</button>
-              <button type="button" data-output="reference" aria-controls="output-reference" aria-pressed="false">편집 참고 목록</button>
+              <button type="button" data-output="share" aria-controls="output-share" aria-pressed="true">검토본</button>
+              <button type="button" data-output="reference" aria-controls="output-reference" aria-pressed="false">선택본</button>
             </div>
           </div>
           <figure class="output-capture" id="output-share" data-output-panel="share">
-            <img src="./assets/screenshots/read-only-share.png" width="846" height="946" loading="lazy" alt="읽기 전용 공유본. 장면별 대표 컷과 화면 설명, 타임코드별 대사가 함께 정리된 실제 출력물." />
+            <img src="./assets/screenshots/read-only-share.png" width="846" height="946" loading="lazy" alt="검토본. 장면별 대표 컷과 화면 설명, 타임코드별 화자·대사가 함께 정리된 실제 출력물." />
           </figure>
           <figure class="output-capture" id="output-reference" data-output-panel="reference" hidden>
-            <img src="./assets/screenshots/edit-reference.png" width="851" height="948" loading="lazy" alt="편집 참고 목록. 검토에서 고른 컷과 대사를 순번, 화면, 타임코드, 내용 열로 정리한 실제 출력물." />
+            <img src="./assets/screenshots/edit-reference.png" width="851" height="948" loading="lazy" alt="선택본. 검토에서 고른 컷과 대사를 촬영 순서대로 정리한 실제 출력물." />
           </figure>
         </div>
         <div class="output-details">
           <div class="export-list">
             <article>
-              <span class="file-type">HTML</span>
-              <h3>브라우저로 함께 검토</h3>
+              <span class="file-type">HTML · PDF · Word</span>
+              <h3>검토본</h3>
               <p>
-                앱 설치 없이 확인하는 공유본. 촬영본을 한눈에 파악하고 모든
-                대사를 검토할 수 있습니다.
+                검토 화면에서 정리한 컷과 대사 전부를 한 문서에 담습니다.
+                브라우저로 여는 단일 HTML, 인쇄용 PDF, 구성안 작성을 이어갈 수
+                있는 Word(.docx)로 내보냅니다.
               </p>
             </article>
             <article>
-              <span class="file-type">PDF · HTML · CSV</span>
-              <h3>편집에 필요한 내용만 전달</h3>
-              <p>검토하며 고른 컷과 대사를 편집 참고 목록으로 내보냅니다.</p>
+              <span class="file-type">HTML · PDF · Word · CSV · XML</span>
+              <h3>선택본</h3>
+              <p>
+                편집에 쓸 컷과 대사만 촬영 순서대로 모은 문서입니다. 컷과
+                대사·컷만·대사만 중 필요한 범위만 골라 맞춤형 양식으로 내보낼 수
+                있습니다.
+              </p>
             </article>
             <article>
-              <span class="file-type">SRT · VTT · CSV</span>
-              <h3>자막과 편집 마커로 이어서</h3>
+              <span class="file-type">XML · SRT · VTT · CSV</span>
+              <h3>타임라인 · 자막 · 마커</h3>
               <p>
-                촬영 파일별 자막과 편집 참고용 마커를 제공합니다.
-                Premiere·DaVinci Resolve 공통 자막은 SRT를 권장합니다.
+                선택본을 FCP7 XML(v5)로 내보내면 Premiere Pro와 DaVinci
+                Resolve에서 가편집을 이어갈 수 있습니다. 고른 대사 클립은 V1에,
+                고른 컷은 V2에 배치된 러프컷 시퀀스가 즉시 생성되며, 파일별
+                자막(SRT·VTT)과 마커(CSV), 카메라 타임코드(DF/NDF)도 함께
+                지원합니다.
               </p>
               <a class="text-link" href="./requirements.html"
                 >형식별 호환성 확인 ↗</a
@@ -182,7 +190,7 @@
           <div class="section-heading">
             <div>
               <p class="eyebrow">02 / YOUR REVIEW WORKFLOW</p>
-              <h2>자동으로 정리하고,<br /><em>내 판단으로 다듬으세요.</em></h2>
+              <h2>초안은 AI가 빠르게 정리하고,<br /><em>중요한 대사와 컷만 손쉽게 골라내세요.</em></h2>
             </div>
             <p>
               조연출·프리뷰 작가부터 인터뷰·다큐 제작팀까지. 촬영본을 검토하고
@@ -191,34 +199,37 @@
           </div>
           <div class="workflow-grid">
             <article>
-              <span class="step">01 / ORGANIZE</span>
-              <h3>장면의 흐름을 한눈에</h3>
+              <span class="step">01 / PROXY & SCENE</span>
+              <h3>프록시 준비와 장면 자동 정리</h3>
               <p>
-                장면 변화를 감지해 대표 컷을 모으고, 비슷한 화면은 묶습니다. 컷
-                요약과 대사 검토 중 작업에 맞는 보기를 선택하세요.
+                원본 폴더를 넣으면 카메라 프록시를 연결하거나 편집용
+                프록시(_Proxy.mov)를 생성합니다. 이어서 장면 변화를 감지해 대표
+                컷을 뽑고, 비슷한 테이크 묶기와 한국어 화면 설명을 완성합니다.
               </p>
               <div class="mini-strip" aria-hidden="true">
-                <span>01</span><span>02</span><span>03</span>
+                <span>_Proxy.mov</span><span>대표 컷 묶기</span><span>화면 설명</span>
               </div>
             </article>
             <article>
-              <span class="step">02 / FIND & EDIT</span>
-              <h3>대사로 찾고, 직접 수정</h3>
+              <span class="step">02 / SPEAKER & SEARCH</span>
+              <h3>온디바이스 화자 분리와 통합 탐색</h3>
               <p>
-                파일명·대사·설명·컷 번호를 함께 검색합니다. 대사를 클릭해 해당
-                구간을 재생하고, 컷과 텍스트를 수정하세요.
+                외부 전송 없이 목소리만으로 발화자를 자동 구분합니다. 화자·대사·화면
+                설명·파일명을 한 번에 검색하고, 대사를 클릭해 해당 타임코드 구간을
+                즉시 재생하며 검토하세요.
               </p>
               <div class="mini-log">
-                <span class="mono">00:07:32:14</span
+                <span class="mono">00:07:32:14 · 인터뷰이 A</span
                 ><span>촬영이 끝나면 <mark>장면과 대사</mark>를…</span>
               </div>
             </article>
             <article>
-              <span class="step">03 / CHECK</span>
-              <h3>다시 볼 화면과 소리 확인</h3>
+              <span class="step">03 / EDIT & QC</span>
+              <h3>정밀 대사 편집과 품질 경고 확인</h3>
               <p>
-                흐림·노출 과다·노출 부족·무음·오디오 클리핑 경고를 확인하세요.
-                품질 표시를 필요할 때 켜고, 검토를 마친 내용만 전달합니다.
+                섞인 대사 분할, 고유명사 일괄 바꾸기, 타임코드 직접 보정으로
+                초안을 다듬고, 5종 품질 경고로 다시 확인할 화면과 오디오 구간을
+                빠르게 걸러냅니다.
               </p>
               <div class="qc-tags">
                 <span>흐림</span><span>노출 과다</span><span>노출 부족</span
@@ -226,21 +237,38 @@
               </div>
             </article>
           </div>
-          <details class="advanced">
-            <summary>대사 검토를 위한 세부 기능 <span>+</span></summary>
+          <details class="advanced" open>
+            <summary>실무 작업 시간을 줄여주는 6가지 디테일 <span>+</span></summary>
             <div>
               <p>
-                <b>다채널 오디오</b>목소리가 담긴 채널을 반영하고 완전히 무음인
-                채널은 제외합니다. 특정 채널만 다시 전사할 수도 있습니다.
+                <b>화자 검토 패널과 전사 교체</b>화자별 대사를 모아 들으며 이름을
+                지정하고, 음성 유사도 기반 추천으로 같은 사람의 대사를 한 번에
+                묶습니다. 클로바노트 전사 파일 교체도 지원합니다.
               </p>
               <p>
-                <b>클로바노트 전사 교체</b>전사 파일을 교체해 발화자를 구분하고,
-                필요하면 이전 상태로 되돌립니다.
+                <b>편집용 프록시(_Proxy.mov) 사양</b>카메라 프록시(Sub, Proxy)의
+                타임코드·길이를 검증해 채택하며, 직접 생성 시 H.264 영상에 원본
+                타임코드와 24-bit 다채널 PCM 오디오를 그대로 보존합니다.
               </p>
               <p>
-                <b>수정과 되돌리기</b>컷 추가·숨김·삭제·순서 변경과 대사 수정을
-                지원합니다. 편집 모드에서 되돌리기·다시 실행·저장을 사용할 수
-                있습니다.
+                <b>인접 줄 밀어내기 타임코드 편집</b>한 줄에 섞인 두 사람의 말을
+                원클릭으로 나누고, 누락 대사 추가·환각 삭제·타임코드 시작/끝 조정
+                시 앞뒤 줄 시간을 자연스럽게 맞춰 줍니다.
+              </p>
+              <p>
+                <b>다채널 오디오 선별·재전사</b>목소리가 담긴 채널만 자동
+                반영하고 무음·중복 마이크 채널은 제외합니다. 채널별로 들어보고
+                특정 채널만 단독으로 다시 전사할 수 있습니다.
+              </p>
+              <p>
+                <b>맞춤형 선택본 양식과 TC 기준</b>문서 내보내기 시 컷과 대사·컷만·대사만
+                3종 양식을 고를 수 있으며, 파일 내 타임코드와 카메라
+                타임코드(DF/NDF) 기준을 선택할 수 있습니다.
+              </p>
+              <p>
+                <b>재분석 시 검토 이어받기</b>분석 옵션을 바꿔 다시 실행해도
+                이전에 다듬은 대사, 지정한 화자 이름, 골라 둔 선택 컷 판정을 새
+                분석 결과로 안전하게 이관합니다.
               </p>
             </div>
           </details>
@@ -249,10 +277,11 @@
       <section class="section shell environment" id="requirements">
         <div>
           <p class="eyebrow">03 / LOCAL BY DEFAULT</p>
-          <h2>촬영본은<br /><em>내 작업 환경 안에서.</em></h2>
+          <h2>외부 업로드 걱정 없이,<br /><em>내 Mac 안에서 안전하게 처리합니다.</em></h2>
           <p>
-            영상 분석은 사용자 컴퓨터에서 이루어집니다. 민감한 촬영본을 분석
-            서버에 업로드하지 않습니다.
+            화면 분석, 음성 전사, AI 화자 분리, 편집용 프록시 생성까지 모든
+            처리는 사용자 Mac에서 이루어집니다. 민감한 촬영본을 외부 분석 서버에
+            업로드하지 않습니다.
           </p>
           <p class="fine">
             최초 활성화·모델 다운로드·업데이트·기기 확인에는 인터넷이
@@ -273,8 +302,15 @@
             <div>
               <dt>저장 공간</dt>
               <dd>
-                앱 약 0.5 GB · 음성 전사 모델 약 575 MB · 화면 분석 모델 약 2.9
-                GB · 작업 공간 별도
+                앱 약 0.5 GB · 음성 전사·화자 분리 모델 약 610 MB · 화면 분석
+                모델 약 2.9 GB · 작업 공간 별도
+              </dd>
+            </div>
+            <div>
+              <dt>분석 시간</dt>
+              <dd>
+                프록시(720p) 1시간당 약 3~16분 (1080p~4K 원본 약 5~45분 · M5
+                Max~M1 Max 기준)
               </dd>
             </div>
             <div>
@@ -282,8 +318,8 @@
               <dd>출시 예정</dd>
             </div>
           </dl>
-          <a class="text-link" href="./requirements.html"
-            >지원 형식과 상세 요구사항 ↗</a
+          <a class="text-link" href="./requirements.html#analysis-time"
+            >해상도별 분석 시간과 상세 요구사항 ↗</a
           >
         </div>
       </section>
@@ -291,7 +327,7 @@
         <div class="section-heading">
           <div>
             <p class="eyebrow">04 / TRY IT WITH YOUR FOOTAGE</p>
-            <h2>내 촬영본으로<br /><em>먼저 확인하세요.</em></h2>
+            <h2>14일 동안 충분히 써보고,<br /><em>마음에 들 때 시작하세요.</em></h2>
           </div>
           <p>
             출시 후 14일 동안 모든 기능을 체험하세요. 결제 수단 등록 없이
@@ -325,11 +361,52 @@
         <div class="faq-list">
           <details>
             <summary>
-              AI가 만든 결과는 직접 확인해야 하나요?<span>+</span>
+              촬영본 1시간을 분석하는 데 시간이 얼마나 걸리나요?<span>+</span>
             </summary>
             <p>
-              네. 전사, 화면 설명, 품질 경고는 검토를 돕는 보조 결과입니다.
-              중요한 컷과 대사를 영상으로 확인하고 필요한 내용을 수정하세요.
+              화면 설명과 한국어 음성 전사·화자 분리를 모두 실행할 때 촬영본
+              1시간(60분) 기준 프록시(720p)는 약 3~16분(1080p 원본 약 5~23분,
+              4K 원본 약 10~45분 · Apple M5 Max 36GB ~ M1 Max 32GB 기준)이
+              소요됩니다. 가벼운 프록시를 사용하면 고해상도 원본 대비 분석 시간을
+              크게 줄일 수 있습니다.
+              <a href="./requirements.html#analysis-time"
+                >해상도·포맷별 분석 시간 표 보기</a
+              >
+            </p>
+          </details>
+          <details>
+            <summary>
+              앱에서 만든 프록시 파일을 Premiere·Resolve 편집에 그대로 쓸 수 있나요?<span>+</span>
+            </summary>
+            <p>
+              네. 카메라가 만든 프록시(Sub, Proxy)가 없을 때 PreviewLog가 생성하는
+              <code>Proxies/*_Proxy.mov</code> 파일은 H.264 영상에 원본의 카메라
+              타임코드와 모든 오디오 채널(24-bit PCM)을 그대로 보존하므로, 분석뿐
+              아니라 Premiere Pro·DaVinci Resolve의 편집용 프록시로 바로 연결해
+              사용할 수 있습니다.
+            </p>
+          </details>
+          <details>
+            <summary>
+              여러 명이 대화하는 인터뷰나 현장음도 화자 분리가 되나요?<span>+</span>
+            </summary>
+            <p>
+              네. 온디바이스 화자 분리 모델이 발화자별 목소리 특징을 구분하며,
+              다채널 오디오에서 유효한 마이크 채널만 선별해 전사합니다. 화자 검토
+              패널에서 목소리를 모아 듣고 이름을 일괄 지정할 수 있고, 한 줄에 두
+              사람의 말이 섞인 구간([화자 섞임] 배지)도 클릭 한 번으로 나눌 수
+              있습니다.
+            </p>
+          </details>
+          <details>
+            <summary>
+              AI가 만든 전사나 컷 결과를 어디까지 수정할 수 있나요?<span>+</span>
+            </summary>
+            <p>
+              대사 텍스트 수정은 물론 줄 나누기·합치기, 누락 대사 추가, 환각 대사
+              삭제, 시작·끝 타임코드 직접 조절, 촬영본 전체 단어 일괄 바꾸기를
+              지원합니다. 옵션을 바꿔 다시 분석하더라도 기존에 다듬은 대사와 화자
+              이름, 선택한 컷은 새 결과로 자동 이관됩니다.
             </p>
           </details>
           <details>
@@ -337,19 +414,15 @@
               편집 프로그램으로 어떻게 가져가나요?<span>+</span>
             </summary>
             <p>
-              Premiere Pro와 DaVinci Resolve 공통 자막 형식은 SRT를 권장합니다.
-              VTT는 지원하는 프로그램에서 사용하세요. CSV 마커 가져오기는
-              프로그램 버전과 형식에 따라 외부 도구가 필요할 수 있으며, 타임코드
-              참고 목록으로도 사용할 수 있습니다.
+              선택본을 FCP7 XML(v5)로 내보내면 Premiere Pro와 DaVinci Resolve에서
+              가편집을 이어갈 수 있습니다. 고른 대사 클립은 V1에, 고른 컷은 V2에
+              배치된 러프컷 시퀀스가 즉시 생성됩니다(원본 오디오 채널과 카메라
+              타임코드 DF/NDF 보존). Final Cut Pro(10/11) 사용자는 DaVinci
+              Resolve(무료) 또는 변환 도구(SendToX 등)에서
+              <code>.fcpxml</code>로 변환해 사용하시면 됩니다. 촬영 파일별 자막은
+              호환성이 높은 SRT(또는 VTT)를 권장하며, 마커 CSV 내보내기도 함께
+              지원합니다.
               <a href="./requirements.html">자세한 호환성 안내</a>
-            </p>
-          </details>
-          <details>
-            <summary>영상이 서버에 업로드되나요?<span>+</span></summary>
-            <p>
-              기본 분석은 내 컴퓨터에서 수행됩니다. 영상·오디오·전사 결과는
-              사용자가 지원 자료 전송을 직접 선택하지 않는 한 회사 서버로
-              전송하지 않습니다.
             </p>
           </details>
           <details>
@@ -367,7 +440,7 @@
             </summary>
             <p>
               <a href="./install.html">설치 가이드</a>를 확인하거나
-              <a href="mailto:bldnex.dev@gmail.com">bldnex.dev@gmail.com</a>으로
+              <a href="mailto:support@bldnex.com">support@bldnex.com</a>으로
               문의하세요. 앱·운영체제 버전과 오류 상황을 함께 알려주시면 확인에
               도움이 됩니다.
             </p>

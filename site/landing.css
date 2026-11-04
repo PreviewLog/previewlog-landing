@@ -8,6 +8,17 @@
   --muted: #4b586c;
   --blue: #1d63dc;
   --mono: "DM Mono", monospace;
+
+  /* Unified Typography Scale (Min 14px) */
+  --text-xs: 14px;
+  --text-sm: 15px;
+  --text-base: 16px;
+  --text-lg: 18px;
+  --text-xl: 20px;
+  --text-2xl: 24px;
+  --text-3xl: clamp(28px, 3vw, 38px);
+  --text-4xl: clamp(32px, 4vw, 48px);
+  --text-hero: clamp(34px, 4.5vw, 56px);
 }
 * {
   box-sizing: border-box;
@@ -21,7 +32,7 @@ body {
   background: var(--bg);
   color: var(--text);
   font:
-    16px/1.75 "Noto Sans KR",
+    var(--text-base) / 1.75 "Noto Sans KR",
     sans-serif;
   letter-spacing: -0.012em;
   word-break: keep-all;
@@ -70,10 +81,10 @@ h4 {
   margin: 0 0 20px;
 }
 h2 {
-  font-size: clamp(30px, 3.3vw, 44px);
+  font-size: var(--text-3xl);
 }
 h3 {
-  font-size: 22px;
+  font-size: var(--text-xl);
 }
 em {
   font-style: normal;
@@ -89,17 +100,17 @@ em {
 }
 .eyebrow,
 .step {
-  font-size: 14px;
+  font-size: var(--text-xs);
   letter-spacing: 0.05em;
   color: var(--blue);
   font-weight: 600;
 }
 .mono {
-  font: 14px/1.6 var(--mono);
+  font: var(--text-xs) / 1.6 var(--mono);
   letter-spacing: 0;
 }
 .fine {
-  font-size: 14px;
+  font-size: var(--text-xs);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -144,7 +155,7 @@ em {
   display: flex;
   gap: 28px;
   margin-left: auto;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--muted);
   font-weight: 500;
 }
@@ -163,7 +174,7 @@ em {
   border-radius: 7px;
   color: white;
   font-weight: 600;
-  font-size: 15px;
+  font-size: var(--text-sm);
   box-shadow: 0 4px 12px rgba(29, 99, 220, 0.18);
 }
 .button:hover {
@@ -172,7 +183,7 @@ em {
 .header-cta {
   min-height: 42px;
   padding: 9px 18px;
-  font-size: 14px;
+  font-size: var(--text-xs);
 }
 .menu-button {
   display: none;
@@ -187,15 +198,15 @@ em {
   margin: 0 auto 48px;
 }
 .hero h1 {
-  font-size: clamp(38px, 5.1vw, 66px);
+  font-size: var(--text-hero);
   line-height: 1.25;
   font-weight: 800;
   letter-spacing: -0.03em;
   margin-bottom: 26px;
 }
 .lede {
-  font-size: 18px;
-  line-height: 1.8;
+  font-size: var(--text-lg);
+  line-height: 1.75;
 }
 .actions {
   display: flex;
@@ -205,7 +216,7 @@ em {
   margin: 30px 0 16px;
 }
 .text-link {
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: var(--blue);
   font-weight: 600;
 }
@@ -290,7 +301,7 @@ em {
 }
 .section-heading > p {
   margin: 0;
-  font-size: 15px;
+  font-size: var(--text-base);
 }
 .output-layout {
   display: grid;
@@ -354,7 +365,7 @@ em {
   border: 0;
 }
 .file-type {
-  font: 14px var(--mono);
+  font: var(--text-xs) var(--mono);
   color: var(--blue);
   font-weight: 500;
 }
@@ -362,7 +373,7 @@ em {
   margin: 10px 0;
 }
 .export-list p {
-  font-size: 14px;
+  font-size: var(--text-sm);
   margin-bottom: 12px;
 }
 /* Alternating cool-gray surface for workflow section */
@@ -385,10 +396,10 @@ em {
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
 }
 .workflow-grid h3 {
-  margin: 24px 0 16px;
+  margin: 20px 0 14px;
 }
 .workflow-grid p {
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .mini-strip {
   display: flex;
@@ -453,6 +464,7 @@ mark {
   gap: 15px;
   padding: 22px 0;
   list-style: none;
+  font-size: var(--text-base);
   font-weight: 600;
   color: var(--text);
 }
@@ -473,12 +485,13 @@ details[open] > summary span {
   gap: 32px;
 }
 .advanced p {
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .advanced b {
   display: block;
+  font-size: var(--text-base);
   color: var(--text);
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 .environment {
   display: grid;
@@ -495,7 +508,7 @@ details[open] > summary span {
   background: var(--panel);
 }
 .spec-panel h3 {
-  font-size: 19px;
+  font-size: var(--text-xl);
 }
 .spec-panel dl {
   margin: 0 0 24px;
@@ -504,8 +517,8 @@ details[open] > summary span {
   display: grid;
   grid-template-columns: 80px 1fr;
   gap: 12px;
-  font-size: 14px;
-  line-height: 1.6;
+  font-size: var(--text-sm);
+  line-height: 1.65;
   padding: 14px 0;
   border-bottom: 1px solid var(--line);
 }
@@ -542,21 +555,23 @@ dd {
   color: #7cc0ff;
 }
 .pricing-grid h3 {
-  font: 500 44px/1.4 var(--mono);
+  font: 500 var(--text-4xl) / 1.35 var(--mono);
   margin: 20px 0 12px;
   color: #f8fafc;
 }
 .pricing-grid h3 span {
   font:
-    14px "Noto Sans KR",
+    var(--text-xs) "Noto Sans KR",
     sans-serif;
   color: #94a3b8;
 }
 .pricing-grid p {
+  font-size: var(--text-base);
   margin-bottom: 8px;
   color: #cbd5e1;
 }
 .pricing-grid .fine {
+  font-size: var(--text-xs);
   color: #94a3b8;
 }
 .license-notes {
@@ -564,7 +579,7 @@ dd {
   flex-wrap: wrap;
   gap: 12px 28px;
   margin-top: 24px;
-  font-size: 14px;
+  font-size: var(--text-xs);
   line-height: 1.6;
   color: var(--muted);
 }
@@ -583,7 +598,7 @@ dd {
 }
 .faq-list p {
   max-width: 860px;
-  font-size: 14px;
+  font-size: var(--text-sm);
 }
 .faq-list a {
   text-decoration: underline;
@@ -614,7 +629,7 @@ dd {
   background: #34d399;
 }
 .download-card > div:first-child h2 {
-  font-size: 36px;
+  font-size: var(--text-3xl);
   color: #f8fafc;
 }
 .download-card > div:first-child h2 em {
@@ -755,7 +770,7 @@ dd {
     padding: 20px;
   }
   .workflow-grid h3 {
-    font-size: 19px;
+    font-size: var(--text-xl);
   }
   .download-card {
     gap: 30px;
@@ -819,15 +834,15 @@ dd {
     margin-bottom: 32px;
   }
   .hero h1 {
-    font-size: clamp(33px, 8.9vw, 48px);
+    font-size: clamp(32px, 8.2vw, 44px);
     line-height: 1.25;
   }
   .hero .eyebrow {
-    font-size: 14px;
+    font-size: var(--text-xs);
     letter-spacing: 0.02em;
   }
   .lede {
-    font-size: 15px;
+    font-size: var(--text-base);
   }
   .lede br {
     display: none;
@@ -837,18 +852,15 @@ dd {
     gap: 18px;
     flex-wrap: wrap;
   }
-  .fine {
-    font-size: 14px;
-  }
-  .example-tag {
-    font-size: 14px;
+  .fine,
+  .example-tag,
+  .workspace-toolbar > .mono,
+  .view-switch button {
+    font-size: var(--text-xs);
   }
   .workspace-toolbar {
     padding: 12px;
     flex-wrap: wrap;
-  }
-  .workspace-toolbar > .mono {
-    font-size: 14px;
   }
   .view-switch {
     width: 100%;
@@ -856,7 +868,6 @@ dd {
   .view-switch button {
     flex: 1;
     min-height: 38px;
-    font-size: 14px;
   }
   .section {
     padding-block: 48px;
@@ -872,7 +883,7 @@ dd {
     margin-bottom: 28px;
   }
   .section-heading > p {
-    font-size: 15px;
+    font-size: var(--text-sm);
   }
   .export-list article {
     padding: 20px 0;
@@ -885,7 +896,7 @@ dd {
     padding: 24px;
   }
   .workflow-grid h3 {
-    font-size: 22px;
+    font-size: var(--text-xl);
     margin-top: 16px;
   }
   .mini-strip span {
@@ -895,29 +906,27 @@ dd {
     grid-template-columns: 1fr;
     gap: 0;
   }
-  .advanced summary {
-    font-size: 15px;
+  .advanced summary,
+  .faq-list summary {
+    font-size: var(--text-sm);
   }
   .spec-panel {
     padding: 22px;
   }
   .spec-panel dl div {
     grid-template-columns: 74px 1fr;
-    font-size: 14px;
+    font-size: var(--text-xs);
   }
   .pricing-grid article {
     padding: 26px;
   }
   .pricing-grid h3 {
-    font-size: 36px;
+    font-size: 34px;
   }
   .license-notes {
     display: grid;
     gap: 12px;
-    font-size: 14px;
-  }
-  .faq-list summary {
-    font-size: 15px;
+    font-size: var(--text-xs);
   }
   .download {
     padding-top: 16px;
@@ -926,13 +935,13 @@ dd {
     padding: 24px 20px;
   }
   .download-card > div:first-child h2 {
-    font-size: 29px;
+    font-size: var(--text-3xl);
   }
   .download-card > div:first-child p {
-    font-size: 15px;
+    font-size: var(--text-sm);
   }
   .download-card > div:first-child .fine {
-    font-size: 14px;
+    font-size: var(--text-xs);
   }
   .waitlist-card {
     padding: 22px 18px;

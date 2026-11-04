@@ -1,5 +1,50 @@
 # 결정 기록 (Decisions)
 
+## 2026-11-04 — 공식 고객지원 이메일(`support@bldnex.com`) 전환 및 반영
+- **배경**: Cloudflare Email Routing을 통해 `bldnex.com` 도메인 메일(`support@bldnex.com`, `billing@bldnex.com`, `contact@bldnex.com`, `sk@bldnex.com`)이 개설됨에 따라, 기존 임시 Gmail 주소(`bldnex.dev@gmail.com`)를 공식 고객지원 주소인 `support@bldnex.com`으로 전환했습니다.
+- **반영 범위**:
+  - `site/index.html` (FAQ 고객지원 안내), `site/terms.html`, `site/privacy.html`, `site/refund.html`, `site/refund-policy.html`의 고객지원 이메일 표기 및 `mailto:` 링크를 `support@bldnex.com`으로 일괄 변경했습니다.
+
+## 2026-11-03 — 해상도·포맷별 예상 분석 소요 시간 표(촬영본 1시간 기준, M1 Max 32GB / M5 Max 36GB) 추가
+- **배경**: 사용자가 촬영본 1시간(60분) 분량에 대해 화면 설명과 음성 전사·화자 분리를 모두 실행했을 때의 해상도·코덱(720p/1080p/2160p, H.264/ProRes) 및 칩셋(Apple M1 Max 32GB, Apple M5 Max 36GB)별 실측·추정 소요 시간 데이터를 제공했습니다.
+- **반영 범위**:
+  - `site/requirements.html`: `02 / ANALYSIS TIME ESTIMATES (예상 분석 소요 시간 — 촬영본 1시간 기준)` 섹션(`#analysis-time`)과 6행 비교 표를 신설했습니다.
+  - `site/index.html`: `03 / LOCAL BY DEFAULT` 사양 패널에 프록시 기준을 주 표기로, 원본 기준을 괄호 표기로 한 `분석 시간` 요약 항목(`프록시(720p) 1시간당 약 3~16분 (1080p~4K 원본 약 5~45분 · M5 Max~M1 Max 기준)`) 및 상세 표 이동 링크(`./requirements.html#analysis-time`)를 추가하고, FAQ 최상단에 `"촬영본 1시간을 분석하는 데 시간이 얼마나 걸리나요?"` 질문을 신설했습니다.
+
+## 2026-11-02 — 사이트 전체 타이포그래피 스케일(`--text-*` 디자인 토큰) 통합 및 위계 정돈
+- **배경**: 기존 `landing.css` 및 `subpages.css`에서 최소 14px 규칙을 맞춘 뒤 본문 설명과 보조 캡션·배지가 모두 `14px`로 평준화되어 위계가 약해졌고, 제목 크기 또한 `18px / 19px / 20px / 22px / 24px / 25px / 26px / 28px / 29px / 36px` 등 임의의 수치가 파편화되어 있었습니다.
+- **결정 및 반영 내용 (`site/landing.css`, `site/subpages.css`)**:
+  - `:root`에 최소 `14px` 규칙을 준수하는 9단계 타이포그래피 스케일 토큰을 정의해 메인 및 하위 7개 페이지 전체에 일관되게 적용했습니다.
+    - `--text-xs (14px)`: 아이브로우(`.eyebrow`), 배지(`.file-type`, `.qc-tags`), 보조 캡션(`.fine`), 푸터 및 법적 고지
+    - `--text-sm (15px)`: 카드 본문(`.export-list p`, `.workflow-grid p`, `.advanced p`, `.compatibility-grid p`), FAQ 답변, 사양 표, 버튼 및 메뉴
+    - `--text-base (16px)`: 섹션 리드 문단(`.section-heading > p`), 아코디언 요약 제목(`summary`), 세부 기능 소제목(`.advanced b`, `.notice-box b`)
+    - `--text-lg (18px)`: 히어로 리드 문구(`.lede`)
+    - `--text-xl (20px)`: 카드 제목(`h3`), 사양 패널 제목(`.spec-panel h3`), 약관·요구사항 소제목(`.legal-doc h3`) 일원화
+    - `--text-2xl (24px)`: 서브페이지 섹션 제목(`.legal-doc h2`, `.requirements-section-heading h2`, `.format-box h2`, `.guide-grid h2`) 일원화
+    - `--text-3xl (clamp(28px, 3vw, 38px))`: 메인 섹션 제목(`h2`) 및 하단 배너 제목(`.download-card h2`)
+    - `--text-4xl (clamp(32px, 4vw, 48px))`: 서브페이지 히어로 제목(`.subpage-hero h1`) 및 가격 표기(`.pricing-grid h3`)
+    - `--text-hero (clamp(34px, 4.5vw, 56px))`: 메인 히어로 헤드라인(`.hero h1`, 과도했던 66px 상한을 56px로 정돈해 2줄 국문 밸런스 개선)
+
+## 2026-11-02 — 앱 최신 업그레이드 기능(검토본·선택본, XML·Word·PDF 출력, 온디바이스 화자 분리, 대사·TC 정밀 편집, 프록시 생성, 검토 이어받기) 반영 (A안: 사전 공개 유지)
+- **배경**: 데스크톱 앱이 최근 업그레이드되면서 공식 출력 문서 용어가 `검토본`·`선택본`으로 개편되고, Word(`.docx`)·PDF·FCP7 XML(v5) 러프컷 타임라인 출력, 로컬 AI 화자 분리 및 화자 검토 패널, 대사·타임코드 정밀 편집(줄 분할·병합·추가, 단어 일괄 치환), 편집용 프록시 자동 채택·생성, 재분석 시 검토 이어받기 기능이 탑재되었습니다. 또한 화자 분리 모델 통합으로 기본 전사 번들 용량이 약 610 MB로 변경되었습니다.
+- **적용 범위 (사용자 선택 A안)**:
+  - 출시 알림 받기(사전 공개) 상태와 기존 캡처 이미지 파일은 유지하되(새 캡처 이미지는 추후 별도 제공 예정), 사이트 전반의 기능·용어·사양을 최신 코드 및 문서 기준으로 전면 반영했습니다(로컬 반영 후 검토).
+- **세부 변경 내역**:
+  - `site/index.html`:
+    - **메타 태그 & 히어로 리드(`.lede`)**: 촬영 원본·프록시 지원, 화자별 한국어 대사, Word·PDF 문서 및 Premiere·Resolve 편집 타임라인(XML) 내보내기를 명시.
+    - **01 / SHARE & EXPORT (`#outputs`)**: 헤드라인을 `"프리뷰 문서부터 가편집 타임라인까지, 필요한 형식으로 바로 넘기세요."`로 정돈해 공유 문서(`검토본`/`선택본`)와 가편집 타임라인(`XML`) 직행의 두 가지 핵심 효용을 자연스럽게 전달. 탭 버튼 및 캡처 설명을 `검토본` / `선택본`으로 변경하고 출력 카드 3종을 ① `검토본 (HTML · PDF · Word)`, ② `선택본 (HTML · PDF · Word · CSV · XML, 컷과 대사·컷만·대사만 3종 양식)`, ③ `타임라인 · 자막 · 마커 (XML · SRT · VTT · CSV, FCP7 V1/V2 시퀀스 및 카메라 타임코드 DF/NDF 지원)`으로 개편.
+    - **02 / YOUR REVIEW WORKFLOW (`#features`) — 헤드라인 자연화 및 메인 3단 카드·하단 6종 세부 기능 역할 분리**:
+      - 섹션 헤드라인을 번역투였던 `"자동으로 정리하고, 내 판단으로 다듬으세요."`에서 `"초안은 AI가 빠르게 정리하고, 중요한 대사와 컷만 손쉽게 골라내세요."`로 변경.
+      - 상단 메인 카드: ① `01 / PROXY & SCENE (프록시 준비와 장면 자동 정리 — 원본 투입·_Proxy.mov 생성·장면 분할·중복 컷 묶기·화면 설명)`, ② `02 / SPEAKER & SEARCH (온디바이스 화자 분리와 통합 탐색)`, ③ `03 / EDIT & QC (정밀 대사 편집과 품질 경고 확인)`.
+      - 하단 `<details class="advanced" open>` (`실무 작업 시간을 줄여주는 6가지 디테일`): 상단 카드와 문장 중복 없이 3×2 그리드 6개 항목(① 화자 검토 패널과 전사 교체, ② 편집용 프록시(`_Proxy.mov`) 사양, ③ 인접 줄 밀어내기 타임코드 편집, ④ 다채널 오디오 선별·재전사, ⑤ 맞춤형 선택본 양식과 TC 기준, ⑥ 재분석 시 검토 이어받기)으로 정리.
+    - **03 / LOCAL BY DEFAULT & 04 / TRY IT WITH YOUR FOOTAGE & FAQ**:
+      - `03 (#requirements)` 헤드라인을 `"외부 업로드 걱정 없이, 내 Mac 안에서 안전하게 처리합니다."`로, `04 (#pricing)` 헤드라인을 `"14일 동안 충분히 써보고, 마음에 들 때 시작하세요."`로 다듬어 연속되던 '촬영본' 반복을 없애고 섹션별 핵심 가치를 명확히 전달.
+      - 로컬 처리 범위에 AI 화자 분리와 편집용 프록시 생성을 명시하고, 본문과 문장이 겹치지 않도록 FAQ를 실무 도입 질문 중심(프록시 NLE 편집 호환 여부, 다인 인터뷰·다채널 화자 분리, AI 전사·타임코드 수정 범위 및 검토 이어받기, XML·자막·마커 연동)으로 차별화.
+  - `site/requirements.html`:
+    - **시스템 요구사항 표**: 저장 공간 내 `음성 전사·화자 분리 모델 약 610 MB` 반영, 권장 입력에 원본 폴더 및 카메라 프록시 자동 채택·앱 내 편집용 프록시 생성 지원 명시.
+    - **02 / MEDIA FORMATS & PROXY WORKFLOW**: **편집용 프록시 자동 채택 · 생성** 항목을 독립 소제목으로 신설해 카메라 프록시 검증 채택 및 `Proxies/*_Proxy.mov`(H.264 + 24-bit 다채널 PCM) 생성 사양을 명시.
+    - **03 / EDITORIAL EXPORTS**: 기존 2개 카드(SRT·VTT, CSV)에 `XML (FCP7 xmeml v5) — 편집 타임라인 (선택본)` 및 `DOCX · PDF · HTML — 검토본 · 선택본 문서` 카드를 추가해 4개 카드(2×2 그리드)로 확장하고, 파일 내 타임코드와 카메라 타임코드(Source In/Out, 드롭프레임 포함) 선택 지원 및 Final Cut Pro(10/11) 사용자의 `.fcpxml` 변환(DaVinci Resolve 또는 SendToX 경유) 호환 안내를 명시.
+
 ## 2026-10-16 — 본사 사이트(bldnex.com)와의 시각적 분리를 위한 하이브리드 라이트 테마 전환
 - **배경**: 본사 스튜디오 사이트(`bldnex.com`)가 딥 다크 테마(`#0a0b0d`)를 사용하고 있어, 기존 다크 배경(`#111318`)의 PreviewLog 사이트가 본사 사이트와 너무 비슷해 보인다는 피드백이 제기되었습니다.
 - **결정 및 설계 방향 (하이브리드 라이트 테마)**:

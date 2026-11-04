@@ -19,11 +19,11 @@
   align-items: center;
 }
 .release-placeholder span {
-  font: 14px var(--mono);
+  font: var(--text-xs) var(--mono);
   color: var(--muted);
 }
 .release-placeholder strong {
-  font: 16px var(--mono);
+  font: var(--text-base) var(--mono);
   color: var(--blue);
 }
 .changelog-page .notice-box {
@@ -49,14 +49,14 @@
 .guide-grid article > span {
   display: block;
   color: var(--blue);
-  font: 24px var(--mono);
+  font: var(--text-2xl) var(--mono);
   margin-bottom: 24px;
 }
 .guide-grid h2 {
-  font-size: 24px;
+  font-size: var(--text-2xl);
 }
 .guide-grid p {
-  font-size: 15px;
+  font-size: var(--text-sm);
   margin: 0;
 }
 @media (max-width: 640px) {
@@ -68,7 +68,7 @@
     padding: 24px;
   }
   .guide-grid p {
-    font-size: 14px;
+    font-size: var(--text-xs);
   }
   .privacy-page .policy-table table {
     min-width: 560px;
@@ -91,22 +91,22 @@
   border-radius: 5px;
   padding: 8px 14px;
   color: var(--blue);
-  font-size: 14px;
+  font-size: var(--text-xs);
 }
 .legal-doc h2 {
-  font-size: 25px;
+  font-size: var(--text-2xl);
   margin: 44px 0 20px;
   padding-bottom: 16px;
   border-bottom: 1px solid var(--line);
 }
 .legal-doc h3 {
-  font-size: 19px;
+  font-size: var(--text-xl);
   margin: 28px 0 16px;
 }
 .legal-doc p,
 .legal-doc li {
   color: var(--muted);
-  font-size: 15px;
+  font-size: var(--text-sm);
   line-height: 1.9;
 }
 .legal-doc strong,
@@ -192,12 +192,13 @@
   padding-bottom: 48px;
 }
 .subpage-hero h1 {
-  font-size: clamp(38px, 5vw, 64px);
-  line-height: 1.2;
+  font-size: var(--text-4xl);
+  line-height: 1.22;
   margin-bottom: 24px;
 }
 .subpage-hero > p:not(.eyebrow) {
   max-width: 660px;
+  font-size: var(--text-base);
 }
 .requirements-highlights {
   display: grid;
@@ -213,12 +214,12 @@
 }
 .requirements-highlights b {
   display: block;
-  font: 500 28px/1.5 var(--mono);
+  font: 500 28px/1.45 var(--mono);
   color: var(--blue);
 }
 .requirements-highlights span {
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--text-xs);
 }
 .subpage-content {
   padding-bottom: 64px;
@@ -228,7 +229,7 @@
 }
 .requirements-section-heading h2,
 .format-box h2 {
-  font-size: 26px;
+  font-size: var(--text-2xl);
 }
 .spec-table {
   border: 1px solid var(--line);
@@ -242,7 +243,7 @@
   gap: 24px;
   padding: 18px 26px;
   border-bottom: 1px solid var(--line);
-  font-size: 15px;
+  font-size: var(--text-sm);
 }
 .spec-table > div:last-child {
   border-bottom: 0;
@@ -257,7 +258,7 @@
 }
 .format-box > h2:not(:first-of-type) {
   margin-top: 32px;
-  font-size: 20px;
+  font-size: var(--text-xl);
 }
 .compatibility-grid {
   display: grid;
@@ -275,7 +276,7 @@
   margin: 12px 0;
 }
 .compatibility-grid p {
-  font-size: 14px;
+  font-size: var(--text-sm);
   margin: 0;
 }
 .notice-box {
@@ -288,12 +289,13 @@
 }
 .notice-box b {
   display: block;
-  margin-bottom: 10px;
+  font-size: var(--text-base);
+  margin-bottom: 8px;
   color: var(--text);
 }
 .notice-box p {
   margin: 0;
-  font-size: 14px;
+  font-size: var(--text-sm);
   color: #334155;
 }
 .requirements-actions {

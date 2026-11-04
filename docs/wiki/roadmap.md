@@ -1,5 +1,9 @@
 # 로드맵 (Roadmap)
 
+- [x] 2026-11-04 공식 고객지원 이메일(`support@bldnex.com`) 전환 완료 (`index.html`, `terms.html`, `privacy.html`, `refund.html`, `refund-policy.html`).
+- [x] 2026-11-03 촬영본 1시간 기준 해상도·코덱별(720p/1080p/2160p, H.264/ProRes) 예상 분석 소요 시간 비교 표(M1 Max 32GB / M5 Max 36GB)를 `requirements.html`(`#analysis-time`)에 신설하고 `index.html` 지원 환경 패널 및 FAQ에 핵심 요약 반영 완료.
+- [x] 2026-11-02 사이트 전체 타이포그래피 스케일(`--text-*` 디자인 토큰 9단계, 최소 14px 준수) 통합 및 메인·서브페이지 폰트 위계 정돈 완료 (`landing.css`, `subpages.css`).
+- [x] 2026-11-02 데스크톱 앱 최신 업그레이드 기능 전면 반영 (A안: 사전 공개 유지 + `검토본`/`선택본` 공식 용어 전환, HTML·PDF·Word·FCP7 XML 타임라인 내보내기 및 Final Cut Pro `.fcpxml` 변환 호환 안내, 온디바이스 화자 분리·검토, 대사·타임코드 정밀 편집, 편집용 프록시 자동 채택·생성, 재분석 시 검토 이어받기, 3×2 실무 디테일 그리드 정돈, 전사·화자 분리 모델 용량 약 610 MB 현행화). 로컬 반영 완료 (새 캡처 이미지 교체 및 프로덕션 배포 대기).
 - [x] 2026-10-16 본사 사이트(`bldnex.com`)와의 시각적 분리를 위해 화이트·쿨그레이 베이스 + 섹션별 입체감(다크 NLE 캡처 프레임 원본 유지·딥 네이비 가격 카드 및 출시 알림 배너)을 결합한 하이브리드 라이트 테마로 개편 (`landing.css`, `subpages.css`, 전체 8개 HTML `previewlog-logo-light.png` 및 `theme-color: #ffffff` 반영).
 - [x] 2026-10-15 심볼 마크 전용 파비콘(`previewlog-symbol.png`, `favicon.ico`, `favicon.png`) 제작 및 전체 8개 HTML 페이지 link 태그 반영, 제품 서버 템플릿(공식 소개·결제창·약관·개인정보·환불) 및 관리자 UI 파비콘 연계 완료. 브라우저 탭 시인성 극대화를 위해 기존 패딩(28px)을 0px로 완전 제거하여 심볼 볼륨 확장 반영.
 - [x] 2026-10-14 데스크톱 앱 최신 v0.1.13 기준 실행 화면 2종(컷 요약, 대사 검토) 및 출력물 캡처 2종(읽기 전용 공유본, 편집 참고 목록) 총 4개 스크린샷 교체 및 HTML width/height 속성 갱신 완료. Cloudflare Pages 프로덕션 배포 및 운영 도메인 서빙 검증 완료.

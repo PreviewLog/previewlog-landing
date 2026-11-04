@@ -2,7 +2,7 @@
 
 ## 1. 제품 개요
 - **제품명**: PreviewLog (프리뷰로그)
-- **정의**: 프록시 영상을 로컬에서 분석해 대표 컷, 한국어 음성 전사, 타임코드, 품질 경고를 정리하고 편집용 프리뷰 자료(HTML, PDF, SRT, CSV)로 내보내는 macOS 데스크톱 애플리케이션
+- **정의**: 촬영 원본·프록시 영상을 로컬에서 분석해 대표 컷, 화자별 한국어 대사, 타임코드, 품질 경고를 정리하고 검토본·선택본 문서(HTML, PDF, DOCX, CSV) 및 편집 타임라인(XML), 자막(SRT, VTT)으로 내보내는 macOS 데스크톱 애플리케이션
 - **슬로건**: "From footage to a workable first draft" / "촬영본 10시간, 처음부터 다 보지 마세요"
 - **개발사**: BLDNEX (빌드넥스)
 - **공식 서비스 URL**: `https://previewlog.bldnex.com`
@@ -30,17 +30,31 @@
   - 로컬 드라이브에 저장된 기존 프로젝트 데이터, 데이터베이스, 분석 결과물은 절대 삭제되지 않고 영구 보존됨
 
 ## 4. 편집 도구 연동 및 내보내기 사양 (Editorial Export Specifications)
+- **공식 결과물 문서 명칭 (`GLOSSARY.md` 기준)**:
+  - **검토본 (HTML · PDF · DOCX)**: 검토 화면에서 정리한 컷과 대사 전부를 담은 문서. 브라우저용 단일 HTML, 인쇄용 PDF, 구성안 작성을 이어갈 수 있는 Word(`.docx`) 지원.
+  - **선택본 (HTML · PDF · DOCX · CSV · XML)**: 편집에 쓸 컷과 대사만 촬영 순서대로 모은 문서. 담을 내용(컷과 대사 / 컷만 / 대사만) 3종 양식 분리 및 타임코드 기준(파일 내 TC / 카메라 TC 드롭프레임 포함) 선택 지원.
+- **편집 타임라인 (XML — FCP7 xmeml v5)**:
+  - 선택본을 FCP7 XML(v5)로 내보내면 Premiere Pro와 DaVinci Resolve에서 가편집을 이어갈 수 있습니다. 고른 대사 클립은 V1에, 고른 컷은 V2에 배치된 러프컷 시퀀스가 즉시 생성됩니다(원본 오디오 채널과 카메라 타임코드 DF/NDF 보존).
+  - Final Cut Pro(10/11) 사용자는 DaVinci Resolve(무료) 또는 변환 도구(SendToX 등)에서 `.fcpxml`로 변환해 사용하시면 됩니다.
 - **자막 파일 (SRT · VTT)**:
   - 촬영 파일마다 자막 파일(SRT·VTT)을 제공합니다.
   - **SRT**: Premiere Pro와 DaVinci Resolve에서 자막 트랙으로 가져올 수 있어 기본 호환 포맷으로 권장합니다.
   - **VTT**: DaVinci Resolve 등 지원하는 편집 프로그램에서 사용할 수 있으며, Premiere Pro 사용자는 SRT를 권장합니다.
-- **편집 참고용 마커 (CSV)**:
-  - 마커 CSV에는 컷·대사 위치, 색상, 설명, QC 내용을 함께 기록합니다.
+- **편집 참고용 마커 · 선택본 표 (CSV)**:
+  - 마커·선택본 CSV에는 컷·대사 위치, 화자, 색상, 설명, QC 내용을 함께 기록합니다.
   - DaVinci Resolve나 Premiere Pro에서 마커로 가져오는 방법은 프로그램 버전과 CSV 형식에 따라 달라질 수 있으므로, 필요하면 외부 가져오기 도구나 CSV를 타임코드 인덱스로 활용합니다.
 
-## 5. 설치·모델 용량 안내 (2026-10-12 정정)
+## 5. 설치·모델 용량 및 주요 워크플로 안내 (2026-11-02 갱신)
 - 지원 기종은 Apple Silicon M1 이상 Mac입니다. Intel Mac은 지원 대상에서 제외합니다. 사용자 확정 사항이며, 제품 저장소의 이전 Intel 지원 문구보다 우선합니다.
-- 앱 약 0.5 GB. 음성 전사 모델 약 575 MB, 화면 분석 모델(Qwen3-VL 4bit) 약 2.9 GB를 별도로 안내합니다.
-- 모델 용량 근거: 제품 저장소 `assets/model-catalog.json`의 `whisper-transcription` 및 `qwen3-vl-4b-instruct`(`mlx-community/Qwen3-VL-4B-Instruct-4bit`, revision `2fd8dacb`). 비양자화 시절의 약 8.9 GB에서 4bit 양자화 채택으로 약 2.9 GB로 경량화되었습니다.
-- 권장 입력: 사용자 지정에 따라 480p 이상의 프록시 · AAC 또는 PCM.
+- 앱 약 0.5 GB. 음성 전사·화자 분리 모델 약 610 MB (전사 574 MB + VAD 1 MB + 화자 분리 34 MB 통합 번들), 화면 분석 모델(Qwen3-VL 4bit) 약 2.9 GB를 별도로 안내합니다.
+- 모델 용량 근거: 제품 저장소 `assets/model-catalog.json`의 `whisper-transcription`(화자 분리 통합 약 610 MB) 및 `qwen3-vl-4b-instruct`(`mlx-community/Qwen3-VL-4B-Instruct-4bit`, revision `2fd8dacb`, 약 2.9 GB).
+- 권장 입력 및 프록시 워크플로: 원본 폴더 또는 480p 이상의 프록시 · AAC 또는 다채널 PCM. 카메라가 생성한 프록시(Sub, Proxy)가 있으면 타임코드·길이 검증 후 자동 채택하며, 없으면 앱에서 편집용 프록시(`Proxies/*_Proxy.mov`, H.264 + 24-bit PCM 전 채널·타임코드 보존) 생성 및 분석을 지원합니다.
+- 예상 분석 소요 시간 (촬영본 1시간 기준, 화면 설명 + 음성 전사·화자 분리 전체 실행):
+  - `720p / H.264`: M1 Max (32GB) 약 12~16분 (추정) / M5 Max (36GB) 약 6분
+  - `720p / ProRes`: M1 Max (32GB) 약 10~15분 (추정) / M5 Max (36GB) 약 3분
+  - `1080p / H.264`: M1 Max (32GB) 약 15~20분 (추정) / M5 Max (36GB) 약 10분
+  - `1080p / ProRes`: M1 Max (32GB) 약 19~23분 (추정) / M5 Max (36GB) 약 5~8분 (추정)
+  - `2160p / H.264`: M1 Max (32GB) 약 20~30분 (추정) / M5 Max (36GB) 약 10분
+  - `2160p / ProRes`: M1 Max (32GB) 약 30~45분 (추정) / M5 Max (36GB) 약 15~25분 (추정)
+- 주요 검토·편집 기능: 온디바이스 AI 화자 분리 및 화자 검토 패널(모아 듣기·유사 목소리 추천 일괄 적용·화자 섞임 분할), 대사 줄 나누기·합치기·추가·삭제 및 타임코드 직접 편집, 단어 찾아 일괄 바꾸기, 다채널 오디오 자동 선별·재전사, 재분석 시 기존 검토 내용 자동 이관(검토 이어받기).
 - 설치 안내는 사용자 행동 중심으로 작성하며 체크섬·Developer ID 서명·공증·내부 모델 검증 절차를 설명하지 않습니다.
