@@ -25,6 +25,12 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://previewlog.bldnex.com/business</loc>
+    <lastmod>2026-11-27</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://previewlog.bldnex.com/refund</loc>
     <lastmod>2026-10-09</lastmod>
     <changefreq>monthly</changefreq>
