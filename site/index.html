@@ -71,7 +71,7 @@
         <a href="#outputs">결과물</a><a href="#features">작업 흐름</a
         ><a href="#requirements">지원 환경</a><a href="#pricing">가격</a>
       </nav>
-      <a class="button header-cta" href="#download">출시 알림 받기 ↗</a
+      <a class="button header-cta" href="#download">다운로드 ↓</a
       ><button
         class="menu-button"
         type="button"
@@ -94,11 +94,11 @@
             원본만 넣으면 편집용 프록시 생성부터 온디바이스 AI 화자 분리, 대표 컷·화면 설명 정리까지 자동으로 마칩니다.<br />화자와 대사로 필요한 구간을 찾고, Word·PDF 문서나 편집 타임라인(XML)으로 바로 넘기세요.
           </p>
           <div class="actions">
-            <a class="button" href="#download">출시 알림 받기 ↗</a
+            <a class="button" href="#download">Mac용 무료 체험 다운로드 ↓</a
             ><a class="text-link" href="#outputs">결과물 예시 보기 ↓</a>
           </div>
           <p class="fine">
-            출시 후 14일 무료 체험 · 카드 등록 없이 · 자동 결제 없음
+            14일 무료 체험 · 카드 등록 없이 · 자동 결제 없음
           </p>
         </div>
         <div class="workspace product-capture" aria-label="PreviewLog 실제 실행 화면">
@@ -330,7 +330,7 @@
             <h2>14일 동안 충분히 써보고,<br /><em>마음에 들 때 시작하세요.</em></h2>
           </div>
           <p>
-            출시 후 14일 동안 모든 기능을 체험하세요. 결제 수단 등록 없이
+            14일 동안 모든 기능을 체험하세요. 결제 수단 등록 없이
             시작하고, 체험이 끝나도 자동으로 결제되지 않습니다.
           </p>
         </div>
@@ -468,18 +468,29 @@
       <section class="section shell download" id="download">
         <div class="download-card">
           <div>
-            <p class="eyebrow"><span class="status-dot"></span> 출시 준비 중</p>
+            <p class="eyebrow"><span class="status-dot"></span> 정식 출시 · macOS</p>
             <h2>다음 촬영의 프리뷰를<br /><em>더 수월하게.</em></h2>
             <p>
-              정식 출시와 14일 무료 체험판 공개 소식을 이메일로 알려드립니다.
+              지금 내려받아 14일 동안 모든 기능을 써 보세요. 카드 등록 없이 시작하고, 체험이 끝나도 자동으로 결제되지 않습니다.
             </p>
             <p class="fine">
-              macOS · Apple Silicon M1 이상<br />Windows 출시 소식도 신청할 수
-              있습니다.
+              macOS 15 이상 · Apple Silicon(M1 이상) Mac<br />Windows 버전은 출시 알림을 신청할 수 있습니다.
             </p>
           </div>
           <div class="waitlist-card">
-            <h3>출시 알림 받기</h3>
+            <h3>Mac용 다운로드</h3>
+            <a class="button download-button" href="https://previewlog.bldnex.com/download/mac">PreviewLog 다운로드 <span>↓</span></a>
+            <p class="download-meta">
+              <span data-latest-version>최신 버전</span> · macOS 15 이상 · Apple
+              Silicon(M1 이상) · DMG 약 415 MB
+            </p>
+            <p class="download-links">
+              <a href="./install.html">설치 안내</a> ·
+              <a href="./requirements.html">사용 환경</a> ·
+              <a href="./changelog.html">변경사항</a>
+            </p>
+            <hr class="download-divider" />
+            <h4>Windows 출시 알림 받기</h4>
             <form
               class="download-actions waitlist-form"
               data-endpoint="/api/waitlist"
@@ -507,21 +518,11 @@
                     placeholder="이름 (선택)"
                   />
                 </div>
-                <div class="form-group">
-                  <label for="waitlist-platform">관심 플랫폼</label>
-                  <select
-                    id="waitlist-platform"
-                    name="platform"
-                    aria-label="관심 플랫폼"
-                  >
-                    <option value="macos">M1 이상 Mac</option>
-                    <option value="windows">Windows (출시 예정)</option>
-                  </select>
-                </div>
+                <input type="hidden" name="platform" value="windows" />
               </div>
               <label class="waitlist-consent">
                 <input name="consent" type="checkbox" value="yes" required />
-                <span>출시 및 체험판 안내를 이메일로 받아보겠습니다.</span>
+                <span>Windows 버전 출시 안내를 이메일로 받아보겠습니다.</span>
               </label>
               <input
                 class="waitlist-honeypot"
@@ -531,17 +532,14 @@
                 autocomplete="off"
                 aria-hidden="true"
               />
-              <button class="button" type="submit">
-                출시 알림 받기 <span>↗</span>
-              </button>
+              <button class="button secondary" type="submit"> Windows 출시 알림 받기 <span>↗</span> </button>
               <span
                 class="waitlist-status"
                 role="status"
                 aria-live="polite"
               ></span>
               <p class="waitlist-privacy-notice">
-                수집된 이메일은 PreviewLog 출시 및 체험판 안내 외 목적으로
-                사용되지 않으며, 출시 완료 후 또는 요청 시 지체 없이 파기됩니다.
+                수집된 이메일은 PreviewLog Windows 버전 출시 안내 외 목적으로 사용되지 않으며, 안내를 마친 후 또는 요청 시 지체 없이 파기됩니다.
                 (<a
                   href="./privacy.html"
                   style="color: inherit; text-decoration: underline"

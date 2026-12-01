@@ -91,13 +91,13 @@ waitlistForm?.addEventListener('submit', async (event) => {
     if (result.duplicate) {
       if (status) {
         status.className = 'waitlist-status is-success';
-        status.textContent = '이미 신청된 이메일입니다. 출시 시 가장 먼저 안내해 드리겠습니다.';
+        status.textContent = '이미 신청된 이메일입니다. Windows 버전이 출시되면 가장 먼저 안내해 드리겠습니다.';
       }
     } else {
       waitlistForm.reset();
       if (status) {
         status.className = 'waitlist-status is-success';
-        status.textContent = '출시 알림 신청이 완료되었습니다. 출시 소식을 가장 먼저 알려드리겠습니다.';
+        status.textContent = 'Windows 출시 알림 신청이 완료되었습니다. 출시 소식을 가장 먼저 알려드리겠습니다.';
       }
     }
   } catch (error) {
@@ -121,3 +121,19 @@ document.querySelectorAll('.faq-list details').forEach((detail) => {
     });
   });
 });
+
+// The download card's version line. latest.json is what the auto-updater and
+// /download/mac both follow, so the number shown is the build handed out.
+// Same origin on previewlog.bldnex.com; elsewhere (a preview host) the
+// fallback text stays.
+const latestVersion = document.querySelector('[data-latest-version]');
+if (latestVersion) {
+  fetch('/updates/latest.json', { cache: 'no-store' })
+    .then((response) => (response.ok ? response.json() : null))
+    .then((manifest) => {
+      if (manifest && /^\d+\.\d+\.\d+$/.test(manifest.version)) {
+        latestVersion.textContent = `v${manifest.version}`;
+      }
+    })
+    .catch(() => {});
+}

@@ -967,3 +967,39 @@ dd {
     transition: none !important;
   }
 }
+
+/* Launch: the download card's Mac button sits above the Windows waitlist. */
+.download-button {
+  width: 100%;
+  justify-content: center;
+}
+.download-meta {
+  margin: 12px 0 4px;
+  font-size: 13px;
+  color: #475569;
+}
+.download-links {
+  margin: 0;
+  font-size: 13px;
+}
+.download-links a {
+  color: var(--accent, #2563eb);
+}
+.download-divider {
+  border: 0;
+  border-top: 1px solid #e2e8f0;
+  margin: 24px 0 20px;
+}
+.waitlist-card h4 {
+  color: var(--text);
+  margin: 0 0 16px;
+  font-size: 16px;
+}
+.waitlist-card .button.secondary {
+  background: #ffffff;
+  color: var(--text);
+  border: 1px solid #cbd5e1;
+}
+.waitlist-card .waitlist-fields {
+  grid-template-columns: 1fr;
+}
