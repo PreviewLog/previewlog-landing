@@ -734,6 +734,12 @@ dd {
   margin: 12px 0 0;
   color: var(--muted);
 }
+/* 본문과 같은 색으로 두되 링크임을 밑줄로 알린다. style 속성으로 두면
+   콘텐츠 보안 정책(CSP)이 inline style 을 막으므로 규칙으로 옮겼다. */
+.waitlist-privacy-notice a {
+  color: inherit;
+  text-decoration: underline;
+}
 .site-footer {
   border-top: 1px solid var(--line);
   padding: 36px 0;
