@@ -1,4 +1,11 @@
+# 모든 검색엔진 크롤러에 전체 경로를 허용한다.
 User-agent: *
+Allow: /
+
+# 네이버 크롤러(Yeti)를 명시한다. 위 * 규칙과 내용은 같지만,
+# robots.txt 는 가장 구체적인 User-agent 블록만 적용하므로
+# 서치어드바이저 진단에서 허용 의도가 분명히 드러난다.
+User-agent: Yeti
 Allow: /
 
 Sitemap: https://previewlog.bldnex.com/sitemap.xml
