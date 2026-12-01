@@ -377,3 +377,19 @@
     font-size: 24px;
   }
 }
+
+/* 404 페이지 — 복귀 링크가 링크로 보이도록 */
+.notfound-page .notice-box p {
+  line-height: 2.1;
+}
+.notfound-page .notice-box a,
+.notfound-page .subpage-content > .fine a {
+  color: var(--blue);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.notfound-page .notice-box a:hover,
+.notfound-page .subpage-content > .fine a:hover {
+  text-decoration-thickness: 2px;
+}

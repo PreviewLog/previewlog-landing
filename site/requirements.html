@@ -18,6 +18,37 @@
       type="image/png"
       href="./assets/brand/logos/previewlog-symbol.png"
     />
+
+    <!-- Open Graph / 소셜 공유 -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PreviewLog" />
+    <meta property="og:url" content="https://previewlog.bldnex.com/requirements" />
+    <meta property="og:title" content="시스템 요구사항 — PreviewLog" />
+    <meta
+      property="og:description"
+      content="PreviewLog를 원활하게 실행하기 위한 시스템 요구사항 및 지원 비디오 포맷 안내. Apple Silicon Mac, 최소 메모리, 지원/미지원 코덱 상세."
+    />
+    <meta
+      property="og:image"
+      content="https://previewlog.bldnex.com/assets/brand/og/og-default.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="PreviewLog 로고" />
+    <meta property="og:locale" content="ko_KR" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="시스템 요구사항 — PreviewLog" />
+    <meta
+      name="twitter:description"
+      content="PreviewLog를 원활하게 실행하기 위한 시스템 요구사항 및 지원 비디오 포맷 안내. Apple Silicon Mac, 최소 메모리, 지원/미지원 코덱 상세."
+    />
+    <meta
+      name="twitter:image"
+      content="https://previewlog.bldnex.com/assets/brand/og/og-default.png"
+    />
+    <meta name="twitter:image:alt" content="PreviewLog 로고" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -26,16 +57,45 @@
     />
     <link rel="stylesheet" href="./landing.css" />
     <link rel="stylesheet" href="./subpages.css" />
+
+    <!-- 구조화 데이터 (schema.org JSON-LD) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "PreviewLog",
+            "item": "https://previewlog.bldnex.com/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "시스템 요구사항",
+            "item": "https://previewlog.bldnex.com/requirements"
+          }
+        ]
+      }
+    </script>
   </head>
   <body class="subpage">
     <a class="skip-link" href="#main">본문으로 바로가기</a>
     <header class="site-header shell">
       <a class="brand" href="./">
-        <img
-          src="./assets/brand/logos/previewlog-logo-light.png"
-          alt="PreviewLog"
-          width="150"
-        />
+        <picture>
+          <source
+            srcset="./assets/brand/logos/previewlog-logo-light-450.webp"
+            type="image/webp"
+          />
+          <img
+            src="./assets/brand/logos/previewlog-logo-light-450.png"
+            alt="PreviewLog"
+            width="150"
+            height="50"
+          />
+        </picture>
       </a>
       <a class="text-link back-link" href="./">← PreviewLog 홈</a>
     </header>
@@ -50,7 +110,7 @@
         </p>
         <div class="requirements-highlights" aria-label="핵심 요구사항">
           <div><b>M1+</b><span>Apple Silicon Mac</span></div>
-          <div><b>macOS 15+</b><span>Sequoia 이상</span></div>
+          <div><b>macOS 15+</b><span>Sequoia 이상 · Windows 출시 예정</span></div>
           <div><b>8 GB+</b><span>메모리 · 16 GB 권장</span></div>
         </div>
       </section>
@@ -64,16 +124,16 @@
           <div><b>운영체제</b><span>macOS 15 Sequoia 이상</span></div>
           <div><b>컴퓨터</b><span>Apple Silicon M1 이상 Mac</span></div>
           <div><b>Windows</b><span>출시 예정 · 지원 사양 추후 공개</span></div>
-          <div><b>메모리</b><span>8GB 이상 · 16GB 권장</span></div>
+          <div><b>메모리</b><span>최소 8 GB · 16 GB 권장</span></div>
           <div>
             <b>저장공간</b
             ><span
-              >앱 약 0.5 GB<br />음성 전사·화자 분리 모델 약 610 MB<br />화면
+              >앱 약 0.4 GB<br />음성 전사·화자 분리 모델 약 610 MB<br />화면
               분석 모델 약 2.9 GB</span
             >
           </div>
           <div>
-            <b>작업공간</b><span>촬영본 1시간당 약 200–300MB 예상</span>
+            <b>작업공간</b><span>촬영본 1시간당 약 200–300 MB 예상</span>
           </div>
           <div>
             <b>권장 입력</b
@@ -188,9 +248,9 @@
               <h3>검토본 · 선택본 문서</h3>
               <p>
                 전체 내용을 담은 검토본과 고른 항목만 모은 선택본을 브라우저용
-                단일 HTML, 인쇄용 PDF, 구성안 편집을 이어갈 수 있는
+                단일 HTML, 인쇄용 A4 세로 PDF, 구성안 편집을 이어갈 수 있는
                 Word(.docx)로 내보냅니다. 선택본은 컷과 대사·컷만·대사만 3종
-                양식을 선택할 수 있습니다.
+                양식과 타임코드 기준을 선택할 수 있습니다.
               </p>
             </article>
             <article>

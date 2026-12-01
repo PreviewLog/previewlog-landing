@@ -240,6 +240,7 @@ em {
 }
 .capture-panel { margin: 0; background: #111314; }
 .capture-panel[hidden] { display: none; }
+.capture-panel picture { display: block; }
 .capture-panel img { display: block; width: 100%; height: auto; }
 .capture-panel figcaption {
   display: flex;
@@ -343,6 +344,7 @@ em {
 }
 .output-capture h3 { margin: 0; font-size: 18px; }
 .output-capture figcaption span { font-size: 14px; color: var(--muted); }
+.output-capture picture { display: block; }
 .output-capture img { display: block; width: 100%; height: auto; }
 .output-details .export-list {
   display: grid;
@@ -409,7 +411,11 @@ em {
 }
 .mini-strip span {
   flex: 1;
-  padding: 20px 8px 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 12px 8px;
   background: linear-gradient(145deg, #334155, #1e293b);
   color: #f1f5f9;
   font: 14px var(--mono);
@@ -1002,4 +1008,10 @@ dd {
 }
 .waitlist-card .waitlist-fields {
   grid-template-columns: 1fr;
+}
+
+/* 로고 <picture> — inline 기본값으로 생기는 여백 제거 */
+.brand picture,
+.site-footer picture {
+  display: block;
 }
