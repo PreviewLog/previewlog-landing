@@ -1,5 +1,16 @@
 # 결정 기록 (Decisions)
 
+## 2026-12-01 — 설치 파일 SHA-256 체크섬 공개와 갱신 자동화
+
+- **체크섬 출처**: `updates/latest.json`에는 Tauri 업데이터용 Ed25519 서명만 있고 DMG 체크섬은 없습니다. 운영에 실제로 서빙되는 DMG(`/download/mac`이 가리키는 파일)를 받아 계산합니다.
+  - v0.1.53 (`PreviewLog_0.1.53_aarch64.dmg`, 414MB): `7d8c1e67582d06a63064b72bcfa8b400b22e6a5ba86b9c8a8c5de78299b43d32`
+- **표기 위치**: `install.html`의 "02 파일 다운로드" 단계 뒤, Windows 안내 앞에 `notice-box#checksum`으로 둡니다. 검증 명령(`shasum -a 256 …`)과 값, 불일치 시 문의 안내를 함께 적습니다.
+- **갱신 자동화(`scripts/update_checksum.py`)**: 릴리스마다 손으로 적으면 값이 옛 버전에 머무르기 쉽습니다. 운영 `latest.json`의 버전과 `/download/mac`이 가리키는 파일을 함께 읽어 버전·파일명·해시를 한 번에 맞춥니다.
+  - `--dmg <경로>`로 이미 받아 둔 파일을 쓸 수 있고, `--check`는 쓰지 않고 최신인지만 알립니다(배포 전 점검용).
+  - **이 환경의 python 은 인증서 번들이 없어 `urllib` 이 SSL 검증에서 막힙니다.** 네트워크 호출은 `curl` 로 합니다. `scripts/generate_sitemap.py`는 네트워크를 쓰지 않아 해당되지 않습니다.
+- **표기 스타일(`subpages.css`)**: 64자 해시가 모바일에서 넘치지 않도록 `#checksum code`에 `overflow-wrap: anywhere`와 `word-break: break-all`을 주고, 값은 `user-select: all`로 한 번에 선택되게 합니다.
+- **릴리스할 때**: 새 버전을 올린 뒤 `python3 scripts/update_checksum.py`를 돌리고 배포합니다. `--check`가 실패하면 표기가 옛 버전이라는 뜻입니다.
+
 ## 2026-12-01 — 구조화 데이터의 출시 상태를 바로잡는다 (PreOrder → InStock)
 
 - **오류**: 구조화 데이터를 처음 넣을 때 두 Offer 의 `availability`를 `PreOrder`로 적었습니다. 그러나 같은 날 macOS 정식 출시(v0.1.53)가 반영되어 페이지는 "정식 출시 · macOS"를 표시하고 다운로드 버튼도 열려 있었습니다. 페이지 내용과 구조화 데이터가 어긋난 채로 배포되어 있었습니다.

@@ -37,7 +37,8 @@ previewlog-landing/
 │       ├── brand/logos/       # 로고 원본(2172×724)과 표시용 450px WebP·PNG 2벌
 │       └── brand/og/          # 소셜 공유용 1200×630 OG 이미지(og-default.png)
 ├── scripts/
-│   └── generate_sitemap.py    # site/*.html 에서 sitemap.xml 생성 (--check 로 최신 여부만 확인)
+│   ├── generate_sitemap.py    # site/*.html 에서 sitemap.xml 생성 (--check 로 최신 여부만 확인)
+│   └── update_checksum.py     # 운영 DMG 의 SHA-256 을 install.html 에 반영 (--check 지원)
 └── apps-script/               # Google Sheets 연동 대기자 수집 스크립트 초안
 ```
 

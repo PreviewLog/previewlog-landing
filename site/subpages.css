@@ -393,3 +393,21 @@
 .notfound-page .subpage-content > .fine a:hover {
   text-decoration-thickness: 2px;
 }
+
+/* 설치 파일 체크섬 — 64자 해시가 모바일에서도 넘치지 않게 한다 */
+#checksum code {
+  display: inline-block;
+  max-width: 100%;
+  padding: 6px 10px;
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  font-family: "DM Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: var(--text-sm);
+  line-height: 1.6;
+  overflow-wrap: anywhere;
+  word-break: break-all;
+}
+#checksum .checksum-value {
+  user-select: all;
+}

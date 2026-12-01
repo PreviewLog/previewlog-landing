@@ -1,5 +1,7 @@
 # 로드맵 (Roadmap)
 
+- [x] 2026-12-01 설치 파일 SHA-256 체크섬 공개: v0.1.53 DMG 해시를 `install.html` 에 표기하고 `scripts/update_checksum.py` 로 갱신을 자동화(운영 `latest.json` 버전·`/download/mac` 실제 파일 기준, `--check` 점검 모드). 프로덕션 배포·검증 완료.
+
 - [x] 2026-12-01 구조화 데이터 출시 상태 정정: macOS 정식 출시(v0.1.53)에 맞춰 두 Offer 의 `availability` 를 `PreOrder` → `InStock` 으로 바꾸고 `softwareVersion`·`downloadUrl`·`releaseNotes` 를 더함. 프로덕션 배포·검증 완료.
 
 - [x] 2026-12-01 네이버 서치어드바이저 등록 완료: `robots.txt` 에 `User-agent: Yeti` + `Allow: /` 명시 후 배포·운영 검증. 소유확인·사이트맵(`/sitemap.xml`) 제출·웹페이지 수집 요청(8개 URL) 모두 콘솔에서 진행 완료. 색인 반영은 네이버 처리 대기(수일 소요).
@@ -90,9 +92,8 @@
 ## 다음 과제 및 계획
 
 ### 추가 개발 및 릴리스 준비 과제 (대기 목록)
-1. **다운로드 SHA-256 체크섬 공개**:
-   - macOS 정식 출시(v0.1.53)로 다운로드 버튼은 `/download/mac`에 연결되었고 "출시 준비 중" 안내는 걷혔습니다.
-   - 아직 남은 것은 설치 파일 무결성 확인용 SHA-256 체크섬 표기입니다(`install.html` 또는 다운로드 카드).
+1. **릴리스마다 체크섬 갱신**:
+   - 새 버전을 배포한 뒤 `python3 scripts/update_checksum.py` 를 돌려 `install.html` 표기를 맞춥니다. `--check` 가 실패하면 표기가 옛 버전입니다.
 2. **실제 출력 샘플 문서(HTML/PDF) 다운로드 또는 웹 뷰어 제공**:
    - 고객이 브라우저에서 직접 열어볼 수 있는 읽기 전용 공유본 샘플 파일(`sample-preview.html` 등) 제공 검토.
 3. **제품 시연 영상(비디오) 탑재**:
