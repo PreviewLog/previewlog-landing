@@ -1,5 +1,14 @@
 # 결정 기록 (Decisions)
 
+## 2026-12-01 — 구조화 데이터의 출시 상태를 바로잡는다 (PreOrder → InStock)
+
+- **오류**: 구조화 데이터를 처음 넣을 때 두 Offer 의 `availability`를 `PreOrder`로 적었습니다. 그러나 같은 날 macOS 정식 출시(v0.1.53)가 반영되어 페이지는 "정식 출시 · macOS"를 표시하고 다운로드 버튼도 열려 있었습니다. 페이지 내용과 구조화 데이터가 어긋난 채로 배포되어 있었습니다.
+- **수정**: 두 Offer 모두 `https://schema.org/InStock`으로 바꾸고, 출시된 제품에 맞는 항목을 더했습니다.
+  - `softwareVersion: "0.1.53"`
+  - `downloadUrl: https://previewlog.bldnex.com/download/mac`
+  - `releaseNotes: https://previewlog.bldnex.com/changelog`
+- **재발 방지**: `availability`·`softwareVersion`은 페이지의 출시 문구·`changelog.html`의 LATEST 버전과 함께 움직입니다. 출시 상태나 버전을 바꿀 때 `index.html`의 JSON-LD도 같이 고칩니다. 구조화 데이터가 페이지 내용과 다르면 검색엔진 정책 위반입니다.
+
 ## 2026-12-01 — 네이버 수집 준비: `robots.txt` 에 Yeti 명시
 
 - **배경**: 네이버 서치어드바이저 소유권 확인에 이어 웹페이지 수집을 요청하기 전, 크롤러 접근을 점검했습니다.
