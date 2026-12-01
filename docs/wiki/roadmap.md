@@ -1,5 +1,20 @@
 # 로드맵 (Roadmap)
 
+- [x] 2026-12-01 네이버 서치어드바이저 등록 완료: `robots.txt` 에 `User-agent: Yeti` + `Allow: /` 명시 후 배포·운영 검증. 소유확인·사이트맵(`/sitemap.xml`) 제출·웹페이지 수집 요청(8개 URL) 모두 콘솔에서 진행 완료. 색인 반영은 네이버 처리 대기(수일 소요).
+
+- [x] 2026-12-01 검색엔진 최적화 3차 완료: 운영 Lighthouse 모바일 감사 `/`·`/requirements` SEO·접근성·모범사례 100점/실패 0건(LCP 684ms, CLS 0.00), `site/_headers` 신설로 이미지·파비콘 캐시 `max-age=86400 + SWR 7일` 적용(CSS·JS·HTML은 해시 없어 기본값 유지), 네이버 서치어드바이저 소유권 확인 메타 추가. 프로덕션 배포·검증 완료.
+
+- [x] 2026-12-01 `sitemap.xml` 수동 관리 종료: `scripts/generate_sitemap.py` 신설(canonical 기준 수집, `noindex`·`_redirects` 출발지 자동 제외, git 기준 `lastmod`, `--check` 점검 모드). 현재 8개 URL로 재생성했으며 기존과 URL 집합 동일·정렬만 변경.
+
+- [x] 2026-12-01 브랜드 로고 표시용 에셋 분리 완료: 450×150 무손실 WebP(16.9KB)·PNG 폴백(29KB) 신설 후 10개 HTML을 `<picture>`로 교체하고 `height` 속성으로 CLS 방지. 첫 화면 이미지 859.9KB → 97.3KB(89% 감소), 서브페이지 1장당 339.6KB 절감. 원본(2172×724)은 OG 이미지 소스·JSON-LD용으로 보존. (프로덕션 배포 대기)
+
+- [x] 2026-12-01 LCP·404 개선 완료: 스크린샷 4종 WebP 전환(`<picture>`+PNG 폴백, 1,026KB → 187KB, 82% 감소) 및 LCP 이미지 `preload` 추가, `site/404.html` 신설(절대 경로·`noindex`·복귀 링크 6종), Worker 최종 fallback에 브라우저 전용 HTML 404 분기 추가(`/api/`·`/admin/`은 JSON 유지, 회귀 테스트 4건). (프로덕션 배포 대기)
+
+- [x] 2026-12-01 검색엔진 최적화 2차 완료: `index.html` JSON-LD 5종(`Organization`·`WebSite`·`WebPage`·`SoftwareApplication`+`Offer` 2종·`FAQPage` 7문답), 하위 7개 페이지 `BreadcrumbList`, 전 페이지 Open Graph·Twitter Card 적용, 1200×630 전용 OG 이미지(`assets/brand/og/og-default.png`) 신설, `refund-policy.html` `noindex` 처리, `sitemap.xml` `lastmod` 갱신. (프로덕션 배포 대기)
+
+- [x] 2026-11-25 사업장 이전에 따른 주소·통신판매업 신고번호 갱신 및 운영 배포 완료.
+
+- [x] 2026-11-17 섹션 간 중복 완전 해소 완료: `02` 하단 6칸 아코디언 제거(A안), `01 / SHARE & EXPORT` 효용 중심 카드 반영, FAQ에서 본문 중복 항목(1시간 분석 시간 및 일반 화자·수정 반복)을 제거하고 다채널·외부 전사 교체 및 재분석·재전사 작업 보존 질문으로 재구성 (`index.html`, `requirements.html`).
 - [x] 2026-11-04 공식 고객지원 이메일(`support@bldnex.com`) 전환 완료 (`index.html`, `terms.html`, `privacy.html`, `refund.html`, `refund-policy.html`).
 - [x] 2026-11-03 촬영본 1시간 기준 해상도·코덱별(720p/1080p/2160p, H.264/ProRes) 예상 분석 소요 시간 비교 표(M1 Max 32GB / M5 Max 36GB)를 `requirements.html`(`#analysis-time`)에 신설하고 `index.html` 지원 환경 패널 및 FAQ에 핵심 요약 반영 완료.
 - [x] 2026-11-02 사이트 전체 타이포그래피 스케일(`--text-*` 디자인 토큰 9단계, 최소 14px 준수) 통합 및 메인·서브페이지 폰트 위계 정돈 완료 (`landing.css`, `subpages.css`).

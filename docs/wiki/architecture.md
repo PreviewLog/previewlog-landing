@@ -26,11 +26,18 @@ previewlog-landing/
 │   ├── requirements.html      # 시스템 요구사항 상세
 │   ├── install.html           # 설치 가이드
 │   ├── changelog.html         # 변경 기록
+│   ├── business.html          # 기업·단체 구매 안내
+│   ├── 404.html               # 존재하지 않는 주소 안내 (Worker가 404 상태로 프록시)
 │   ├── robots.txt             # 검색엔진 크롤러 안내 및 사이트맵 경로
-│   ├── sitemap.xml            # 정규 URL 사이트맵
+│   ├── sitemap.xml            # 정규 URL 사이트맵 (scripts/generate_sitemap.py 로 생성)
 │   ├── _redirects             # Cloudflare Pages 리다이렉트 규칙
+│   ├── _headers               # Cloudflare Pages 응답 헤더 (이미지·파비콘 캐시)
 │   └── assets/                # 브랜드 로고 및 정적 그래픽 에셋
-│       └── screenshots/       # 앱 화면 2종 및 read-only-share.png·edit-reference.png 출력물 캡처
+│       ├── screenshots/       # 앱 화면·출력물 캡처 4종. WebP 우선 + PNG 폴백 2벌 유지
+│       ├── brand/logos/       # 로고 원본(2172×724)과 표시용 450px WebP·PNG 2벌
+│       └── brand/og/          # 소셜 공유용 1200×630 OG 이미지(og-default.png)
+├── scripts/
+│   └── generate_sitemap.py    # site/*.html 에서 sitemap.xml 생성 (--check 로 최신 여부만 확인)
 └── apps-script/               # Google Sheets 연동 대기자 수집 스크립트 초안
 ```
 
@@ -48,6 +55,7 @@ previewlog-landing/
   - 대기자 등록 요청(`POST /api/waitlist`)은 Worker가 직접 수신하여 Cloudflare D1(`waitlist` 테이블)에 기록하고, 중복 등록 검사 및 Resend 관리자 알림을 처리합니다.
   - 정적 웹 라우트(`/`, `/privacy`, `/terms`, `/refund` 등)는 Worker가 `previewlog-landing.pages.dev`로 투명하게 역방향 프록시(Reverse Proxy)합니다.
   - 304 Not Modified 및 리다이렉트 응답을 보존하여 브라우저 캐시를 효율적으로 활용합니다.
+  - 어느 라우트에도 걸리지 않는 요청 중 브라우저 문서 요청(`GET`/`HEAD` + `Accept: text/html`, `/api/`·`/admin/` 제외)은 Pages의 `/404.html`을 가져와 404 상태로 돌려줍니다. Pages 접근 실패 시 Worker 인라인 최소 HTML로 대체하며, API·관리자 네임스페이스는 기존 `{"error":"not found"}` JSON을 유지합니다.
 
 ## 3. 대기자 등록 파이프라인 (`/api/waitlist`)
 

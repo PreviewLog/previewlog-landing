@@ -1,5 +1,103 @@
 # 결정 기록 (Decisions)
 
+## 2026-12-01 — 네이버 수집 준비: `robots.txt` 에 Yeti 명시
+
+- **배경**: 네이버 서치어드바이저 소유권 확인에 이어 웹페이지 수집을 요청하기 전, 크롤러 접근을 점검했습니다.
+- **기존 상태로도 허용**되어 있었습니다(`User-agent: *` + `Allow: /`). 차단 요소는 없었습니다.
+- **Yeti 블록을 따로 명시**했습니다. robots.txt는 **가장 구체적인 `User-agent` 블록만 적용**하므로, `Yeti` 블록을 만들면 Yeti는 `*` 블록을 보지 않습니다. 따라서 블록 안에 `Allow: /`를 반드시 함께 둡니다(비워두면 의도와 달라질 수 있음). 동작은 기존과 같고, 서치어드바이저 진단에서 허용 의도가 분명해지는 것이 목적입니다.
+- `Sitemap:` 줄은 `User-agent` 블록에 속하지 않는 전역 선언이라 위치를 바꾸지 않았습니다.
+- **배포 직후 운영 도메인에서 한동안 구버전이 보였습니다.** Worker 프록시 경로의 Cloudflare 엣지 캐시 때문이며, ETag는 이미 새 파일과 같았고 수십 초 뒤 정상 반영됐습니다. 배포 직후 검증에서 구버전이 보이면 잠시 뒤 다시 확인합니다.
+- **콘솔 작업 완료(2026-12-01)**: 소유확인 → 사이트맵 제출(`/sitemap.xml`) → 웹페이지 수집 요청(8개 URL)을 모두 진행했습니다. 색인 반영은 네이버 처리 대기이며 수일이 걸립니다.
+  - 요청한 URL: `/`, `/install`, `/requirements`, `/business`, `/changelog`, `/refund`, `/privacy`, `/terms`.
+  - 제외: `/404`(noindex), `/refund-policy`(→ `/refund` 301·canonical).
+
+## 2026-12-01 — 검색엔진 최적화 3차: 운영 감사, 정적 에셋 캐시(`_headers`), 네이버 소유권 확인
+
+- **운영 Lighthouse 감사(모바일)**: `/`와 `/requirements` 모두 **SEO·접근성·모범사례 100점, 실패 0건**(각 57건·54건 통과). 성능 실측은 **LCP 684ms, CLS 0.00**입니다.
+- **정적 에셋 캐시(`site/_headers` 신설)**: 모든 정적 파일이 Cloudflare Pages 기본값인 `public, max-age=0, must-revalidate`로 나가고 있어 재방문마다 조건부 요청(304) 왕복이 발생했습니다.
+  - `/assets/*`·`/favicon.ico`·`/favicon.png`에 `public, max-age=86400, stale-while-revalidate=604800`을 적용했습니다. 같은 이름으로 이미지를 교체한 이력이 있어(2026-10-14 스크린샷 교체) 1년 `immutable`은 쓰지 않았습니다.
+  - **CSS·JS·HTML은 기본값을 유지합니다**. 파일명에 해시가 없어 캐시를 늘리면 새 HTML과 옛 CSS가 섞일 수 있습니다. ETag 304로 충분히 빠릅니다.
+- **네이버 서치어드바이저 소유권 확인**: `index.html`에 `<meta name="naver-site-verification" content="536088fb…">`을 추가하고 배포했습니다. 루트 페이지에만 둡니다.
+- **Lighthouse의 이미지 제안은 따르지 않습니다**: `ImageDelivery`가 로고 450×150 → 150×50, `read-only-share` 846×946 → 670×749로 줄이라고 제안하지만, 이는 **DPR을 고려하지 않은 1x 기준**입니다. 지금 해상도는 레티나 대응을 위한 의도적 선택이며, 따르면 고DPI 화면에서 흐려집니다. 추정 절감도 FCP·LCP 모두 0ms입니다.
+- **남은 렌더 블로킹**: `landing.css`(자체 필수 CSS)와 Google Fonts CSS 2건, FCP 추정 절감 62ms입니다. 폰트를 self-host 하거나 CSS를 인라인하면 줄일 수 있으나 유지보수 비용이 더 커 보류합니다.
+
+## 2026-12-01 — 사이트맵을 손으로 고치지 않고 생성한다 (`scripts/generate_sitemap.py`)
+
+- **배경**: `sitemap.xml`을 손으로 유지해 왔습니다. 페이지가 늘거나 `lastmod`가 바뀔 때 갱신을 빠뜨리기 쉬운 구조였습니다.
+- **생성 규칙**: 페이지가 스스로 선언한 내용만 근거로 삼습니다.
+  - `site/*.html`을 훑어 `<link rel="canonical">` 값을 URL로 씁니다. 같은 canonical이 여러 번 나오면 한 번만 싣습니다.
+  - `<meta name="robots" ... noindex ...>`가 있으면 제외합니다.
+  - `_redirects`의 리다이렉트 출발지(`.html` 유무 모두)는 제외합니다.
+  - `lastmod`는 git의 마지막 커밋 날짜(`%cs`)를 쓰고, 커밋되지 않은 변경이 있으면 파일 수정 날짜를 씁니다.
+  - `priority`·`changefreq`는 스크립트 안 `HINTS` 표에서 경로별로 지정하고, 표에 없으면 `0.5 / monthly`를 씁니다. 출력은 priority 내림차순 → URL 순으로 정렬합니다.
+- **현재 결과(8개 URL)**: `/`(1.0) · `/install`·`/requirements`(0.8) · `/business`·`/changelog`·`/refund`(0.7) · `/privacy`·`/terms`(0.5).
+  - 제외 2건: `404.html`(noindex·canonical 없음), `refund-policy.html`(`_redirects` 출발지·noindex). 두 건 모두 조건이 이중으로 걸립니다.
+  - 기존 수동 사이트맵과 **URL 집합은 동일**하며, 정렬 순서만 바뀌었습니다.
+- **사용법**: `python3 scripts/generate_sitemap.py`로 갱신하고, `--check`를 주면 쓰지 않고 현재 파일이 최신인지만 알립니다(배포 전 점검용).
+- **페이지를 추가할 때**: canonical만 올바로 넣으면 자동으로 실립니다. 우선순위를 따로 주려면 `HINTS`에 한 줄 더합니다.
+
+## 2026-12-01 — 브랜드 로고 표시용 에셋 분리 (전 페이지 340KB 절감)
+
+- **문제**: 헤더·푸터가 2172×724 로고 원본(357KB)을 `width="150"`(모바일 132px, 서브페이지 모바일 120px)로 축소 표시하고 있었습니다. 10개 페이지 전부에서 표시 크기의 약 14배 해상도를 내려받던 셈입니다.
+- **표시용 에셋 신설**: 최대 표시 폭 150px의 3배(레티나 3x)인 **450×150**으로 리사이즈해 두 벌을 둡니다.
+  - `previewlog-logo-light-450.webp` — **무손실**(`cwebp -lossless -z 9`) 16.9KB. 손실 q90은 8.7KB였으나 로고는 글자 가장자리 선명도가 중요하고 차이가 8KB에 불과해 무손실을 택했습니다.
+  - `previewlog-logo-light-450.png` — 폴백 29.0KB.
+  - 원본 `previewlog-logo-light.png`는 **삭제하지 않고 보존**합니다. OG 이미지 생성 등 고해상도가 필요한 작업의 소스이며, `index.html` JSON-LD의 `Organization.logo`도 원본 URL(2172×724)을 그대로 가리킵니다.
+- **적용**: 10개 HTML(`404.html` 포함)의 로고를 `<picture>` + `<source type="image/webp">` + PNG `<img>` 폴백으로 교체했습니다.
+  - CLS 방지를 위해 없던 `height` 속성을 추가했습니다(로고 비율 정확히 3:1 → `150×50`, 푸터 `140×47`).
+  - `.brand picture`·`.site-footer picture`에 `display: block`을 추가했습니다(`landing.css`).
+  - 기존 `><img` 줄바꿈 트릭은 `picture`를 블록으로 만들며 불필요해져 일반 들여쓰기로 정리했습니다.
+- **효과**: 첫 화면 이미지 합계 **859.9KB → 97.3KB (89% 감소)**. 서브페이지는 1장당 로고만으로 **339.6KB** 절감됩니다.
+- **검증**: 데스크톱에서 렌더 150×50 / natural 450×150 = 정확히 3.00x, 모바일 390px에서 120×40 = 3.75x로 레티나 선명도를 확보했습니다. 네트워크에서 WebP만 받고 PNG 요청은 발생하지 않음을 확인했습니다.
+- **참고**: `previewlog-logo-dark.png`(258KB)는 현재 어느 HTML·CSS에서도 참조하지 않습니다.
+
+## 2026-12-01 — 이미지 WebP 전환(LCP 개선)과 HTML 404 페이지 신설
+
+- **스크린샷 WebP 전환(`index.html`, `landing.css`)**: 앱 화면·출력물 캡처 4종을 `cwebp -q 82 -m 6`으로 WebP 변환하고 `<picture>` + `<source type="image/webp">` + PNG `<img>` 폴백 구조로 교체했습니다.
+  - 합계 1,026KB → 187KB(**82% 감소**). LCP 이미지 `cut-summary`는 345KB → 43KB.
+  - 품질 검증: 원본과 q82를 동일 영역(텍스트·타임코드 밀집부) 크롭 비교해 가독성 저하가 없음을 확인했습니다. PNG 원본은 폴백용으로 계속 보관합니다.
+  - 기존 `width`/`height`/`loading`/`fetchpriority` 속성은 그대로 유지하고, `.capture-panel picture`·`.output-capture picture`에 `display: block`을 추가해 인라인 여백이 생기지 않게 했습니다.
+  - LCP 이미지에 `<link rel="preload" as="image" type="image/webp" fetchpriority="high">`를 추가했습니다(`type` 지정으로 WebP 미지원 브라우저는 내려받지 않음).
+- **404 페이지 신설(`site/404.html`)**: 기존에는 존재하지 않는 주소로 들어오면 Worker가 `{"error":"not found"}` JSON을 그대로 노출했습니다(상태 코드 404 자체는 정상이라 색인 문제는 아니었고, 방문자 경험·신뢰도 문제).
+  - 서브페이지 레이아웃(`landing.css` + `subpages.css`)을 따르며 홈·설치·요구사항·변경사항·기업 구매·환불 정책 6개 복귀 링크와 지원 이메일을 안내합니다.
+  - 임의 깊이 경로에서 서빙되므로 CSS·이미지·링크를 모두 **절대 경로**로 작성합니다(상대 경로 금지).
+  - 색인 대상이 아니므로 `robots: noindex, follow`를 넣고 `sitemap.xml`에는 넣지 않습니다.
+  - `notice-box` 내부 링크에 링크 스타일이 없어 복귀 링크가 본문처럼 보이던 문제를 `.notfound-page` 한정 규칙으로 해결했습니다(`subpages.css`).
+- **Worker 404 분기(`previewlog-license-server`, `src/index.ts` 최종 fallback)**: 어느 라우트에도 걸리지 않는 요청 중 `GET`/`HEAD` + `Accept: text/html`이고 `/api/`·`/admin/`로 시작하지 않으면 Pages의 `/404.html`을 가져와 404 상태로 반환합니다. Pages 접근 실패 시 인라인 최소 HTML로 대체하고, API·관리자 네임스페이스는 기존 JSON을 유지합니다(데스크톱 앱과 스크립트가 본문을 파싱하므로).
+  - 회귀 테스트 `server/test/not_found_page.test.ts` 4건 추가. Worker 전체 214건 통과, `tsc --noEmit` 통과.
+- **보류**: 헤더·푸터 로고가 전 페이지에서 2172×724 PNG 357KB 원본을 150px 폭으로 표시합니다. 리사이즈·WebP 전환 시 모든 페이지에서 추가 절감이 가능하나 이번 범위에서는 제외했습니다.
+
+## 2026-12-01 — 검색엔진 최적화 2차: 구조화 데이터(JSON-LD)·전 페이지 소셜 메타·OG 전용 이미지
+
+- **구조화 데이터(`index.html`)**: `schema.org` JSON-LD `@graph`로 `Organization`(BLDNEX), `WebSite`, `WebPage`, `SoftwareApplication`, `FAQPage` 5개 노드를 선언했습니다.
+  - `SoftwareApplication`: `applicationCategory: MultimediaApplication`, `operatingSystem: macOS 15 Sequoia 이상 (Apple Silicon)`, 내보내기·분석 기능 6종 `featureList`, `softwareHelp`(설치 안내) 연결.
+  - `offers`: 14일 무료 체험(`0 KRW`)과 얼리버드 연간 구독(`132000 KRW`, `priceValidUntil: 2027-02-28`) 2종을 가격 카드 표기와 동일하게 선언하고, 미출시 상태이므로 `availability`는 `PreOrder`로 표기합니다.
+  - `FAQPage`: 페이지에 실제로 노출되는 FAQ 7개 문답을 그대로 사용합니다(본문과 불일치 시 구조화 데이터 위반이므로 FAQ 수정 시 함께 갱신).
+  - 근거 없는 `aggregateRating`·`review`는 선언하지 않습니다.
+- **BreadcrumbList(하위 7개 페이지)**: `PreviewLog → 해당 페이지` 2단 경로를 JSON-LD로 선언했습니다.
+- **소셜 메타 전면 적용**: 기존에 `index.html`에만 있던 Open Graph·Twitter Card를 `requirements`·`install`·`changelog`·`business`·`refund`·`terms`·`privacy` 7개 페이지에 추가했습니다. 각 페이지의 `title`·`description`·canonical URL을 그대로 사용합니다.
+- **OG 전용 이미지 신설**: 비율이 맞지 않던 로고 원본(2172×724) 대신 흰 배경에 로고를 배치한 `site/assets/brand/og/og-default.png`(1200×630)를 생성해 전 페이지 `og:image`·`twitter:image`로 사용하고, `og:image:width/height/alt`와 `og:locale=ko_KR`을 명시했습니다. Twitter Card는 `summary` → `summary_large_image`로 전환했습니다.
+- **중복 색인 차단**: `/refund`로 301되는 앱 연동용 사본 `refund-policy.html`에 `robots: noindex, follow`를 추가했습니다(canonical은 기존대로 `/refund` 유지).
+- **사이트맵**: 8개 URL의 `lastmod`를 `2026-12-01`로 갱신했습니다.
+- **보류**: 내부 링크의 `./*.html` 표기는 운영에서 클린 URL로 308 리다이렉트됩니다. 클린 URL 직접 링크로 바꾸면 리다이렉트 1홉을 줄일 수 있으나 로컬 `file://` 미리보기가 깨지므로 이번 작업에서는 변경하지 않았습니다.
+
+## 2026-11-25 — 사업장 이전에 따른 판매자 표시정보 갱신
+
+- 사업자등록번호는 유지하고 주소를 `경기도 이천시 경충대로2762번길 29-107, 102-가16호(관고동, 삼승)`으로 갱신했습니다.
+- 통신판매업 신고번호를 `2026-경기이천-0808`으로 갱신했습니다.
+- 법적 페이지 4종에 반영하고 Cloudflare Pages 운영본에서 확인했습니다.
+
+## 2026-11-17 — 섹션 간 중복 완전 해소 (A안: `02` 하단 6칸 아코디언 제거 + FAQ 중복 정리)
+- **배경**: `index.html` 내에서 프록시 생성, 화자 분리, 대사 편집, 로컬 보안, 분석 시간 수치가 여러 섹션(`01`, `02` 상단 카드, `02` 하단 6칸 아코디언, `03`, `FAQ`)에 걸쳐 3~4회 반복 노출되던 문제를 해소하기 위해 사용자 선택(A안 + FAQ 중복 정리)을 반영했습니다.
+- **반영 범위 (`site/index.html`)**:
+  - **Hero 리드 & 캡처 캡션**: 기존 유지.
+  - **01 / SHARE & EXPORT (`#outputs`)**: 효용 중심 3개 카드(`검토본 — 전체 촬영본 파악`, `선택본 — OK 컷과 핵심 대사 정리`, `가편집 타임라인과 자막`) 유지.
+  - **02 / YOUR REVIEW WORKFLOW (`#features`)**: 상단 3단 카드(`01 / PROXY & SCENE`, `02 / SPEAKER & SEARCH`, `03 / EDIT & QC`)만 깔끔하게 유지하고, 상단 카드 및 타 섹션과 100% 중복되던 하단 6칸 아코디언(`<details class="advanced">`)을 제거했습니다.
+  - **03 / LOCAL BY DEFAULT (`#requirements`)**: 로컬 보안과 사양·분석 소요 시간 요약 담당.
+  - **FAQ 중복 정리**:
+    - 바로 위 `03` 사양 패널의 `분석 시간` 줄과 중복되던 FAQ 1번("촬영본 1시간을 분석하는 데 시간이 얼마나 걸리나요?")을 제거.
+    - 본문 `02` 상단 카드와 겹치던 화자 분리·대사 수정 일반 설명 대신, 본문에서 다루지 않은 실무 심화 질문 2가지(**"여러 대의 마이크를 쓴 다채널 촬영본이나 외부 전사 파일도 쓸 수 있나요?"**, **"옵션을 바꿔 다시 분석하거나 재전사하면 수정한 내용이 날아가나요?"**)로 재구성하여 본문과의 중복을 완전히 없앴습니다.
+
 ## 2026-11-04 — 공식 고객지원 이메일(`support@bldnex.com`) 전환 및 반영
 - **배경**: Cloudflare Email Routing을 통해 `bldnex.com` 도메인 메일(`support@bldnex.com`, `billing@bldnex.com`, `contact@bldnex.com`, `sk@bldnex.com`)이 개설됨에 따라, 기존 임시 Gmail 주소(`bldnex.dev@gmail.com`)를 공식 고객지원 주소인 `support@bldnex.com`으로 전환했습니다.
 - **반영 범위**:
